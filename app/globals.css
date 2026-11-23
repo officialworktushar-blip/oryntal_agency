@@ -3800,34 +3800,23 @@ p, li { overflow-wrap: break-word; }
   position: relative;
   z-index: 1;
   display: block;
-  width: clamp(200px, 36vw, 400px);
+  width: clamp(180px, 28vw, 340px);
   max-width: 86vw;
-  height: auto;
-  overflow: visible;
-}
-
-.brand-logo__mark,
-.brand-logo__word {
   opacity: 0;
   transform: translate3d(0, 12px, 0) scale(0.96);
-  transform-box: fill-box;
-  transform-origin: center;
   will-change: transform, opacity;
 }
 
-.brand-logo__word {
-  font-family: "Plus Jakarta Sans", "Montserrat", "Poppins", var(--font-sans),
-    system-ui, sans-serif;
+.brand-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 60vh;
+  object-fit: contain;
 }
 
-.brand-curtain:not([data-phase="below"]):not([data-phase="hidden"])
-  .brand-logo__mark {
+.brand-curtain:not([data-phase="below"]):not([data-phase="hidden"]) .brand-logo {
   animation: brand-logo-in 520ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
-}
-
-.brand-curtain:not([data-phase="below"]):not([data-phase="hidden"])
-  .brand-logo__word {
-  animation: brand-logo-in 520ms cubic-bezier(0.22, 1, 0.36, 1) 150ms both;
 }
 
 @keyframes brand-logo-in {
