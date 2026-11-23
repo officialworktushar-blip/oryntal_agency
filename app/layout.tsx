@@ -5,6 +5,7 @@ import MotionProvider from "@/components/motion/MotionProvider";
 import Header from "@/components/nav/Header";
 import Footer from "@/components/nav/Footer";
 import JsonLd from "@/components/JsonLd";
+import BrandCurtain from "@/components/intro/PageTransition";
 import { site } from "@/lib/site";
 
 const dmSans = DM_Sans({
@@ -47,6 +48,7 @@ export default function RootLayout({
       <body
         className={`${dmSans.variable} flex min-h-dvh flex-col bg-white text-ink`}
       >
+        <BrandCurtain />
         <MotionProvider>
           <JsonLd />
           <Header />
