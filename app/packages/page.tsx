@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Bot, Check } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import Reveal from "@/components/Reveal";
 import { packages } from "@/lib/data";
@@ -116,6 +116,36 @@ export default function PackagesPage() {
       </section>
 
       <section className="border-t border-brand-soft bg-white/60">
+        <div className="container-x py-16 lg:py-20">
+          <Reveal>
+            <Link
+              href="/ai-agents"
+              className="group flex flex-col items-start gap-4 rounded-2xl border border-brand/25 bg-gradient-to-r from-brand-wash to-white p-6 shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/50 hover:shadow-lift sm:flex-row sm:items-center sm:justify-between sm:p-8"
+            >
+              <div className="flex items-start gap-4">
+                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand text-white">
+                  <Bot className="size-5" />
+                </span>
+                <div>
+                  <p className="text-base font-bold text-ink sm:text-lg">
+                    Already have a website?
+                  </p>
+                  <p className="mt-1 text-sm text-muted">
+                    Deploy our 24/7 Industry-Trained AI Receptionists &amp;
+                    Follow-Up Teams starting at ₹7,999/month.
+                  </p>
+                </div>
+              </div>
+              <span className="link-arrow shrink-0 text-sm font-semibold">
+                Explore AI Workforce
+                <ArrowRight className="h-4 w-4" />
+              </span>
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="bg-white">
         <div className="container-x py-16 lg:py-20">
           <div className="mx-auto max-w-3xl text-center">
             <span className="eyebrow">FAQ</span>
