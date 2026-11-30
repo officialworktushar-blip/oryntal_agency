@@ -15,7 +15,7 @@ type MobileDrawerProps = {
 };
 
 const links = [
-  { href: "/ai-agents", label: "AI Workforce" },
+  { href: "/digital-workforce", label: "24/7 Workforce" },
   { href: "/about", label: "About" },
   { href: "/case-studies", label: "Case Study" },
   { href: "/contact", label: "Contact" },
