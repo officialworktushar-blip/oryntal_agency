@@ -17,7 +17,6 @@ import {
   TrendingUp,
   Users,
   Wallet,
-  X,
   Zap,
   type LucideIcon,
 } from "lucide-react";
@@ -26,7 +25,6 @@ import Reveal from "@/components/Reveal";
 import {
   FAQS,
   INDUSTRIES,
-  INCLUDED_ITEMS,
   MAINTENANCE_ITEMS,
   ROI_ROWS,
   allVoicePlans,
@@ -462,30 +460,6 @@ function ChannelBadges({ channels }: { channels: string[] }) {
   );
 }
 
-function IncludedChecklist() {
-  return (
-    <div className="mt-5 rounded-xl border border-line bg-brand-wash/50 p-4">
-      <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted">
-        Included in Monthly Maintenance
-      </p>
-      <ul className="mt-2.5 space-y-1.5">
-        {INCLUDED_ITEMS.map((item) => (
-          <li key={item} className="flex items-start gap-2 text-[12px] font-medium text-ink">
-            <Check className="mt-0.5 size-3.5 shrink-0" strokeWidth={3} style={{ color: GREEN }} />
-            {item}
-          </li>
-        ))}
-        <li className="flex items-start gap-2 text-[12px] font-medium text-muted">
-          <span className="mt-0.5 grid size-3.5 shrink-0 place-items-center">
-            <X className="size-3" strokeWidth={3} style={{ color: "#DC2626" }} />
-          </span>
-          Excluded: Token Charges Only
-        </li>
-      </ul>
-    </div>
-  );
-}
-
 function PricingBlock({ setup, monthly }: { setup: number; monthly: number }) {
   return (
     <div className="mt-4">
@@ -568,8 +542,6 @@ function DeskCard({
           </li>
         ))}
       </ul>
-
-      <IncludedChecklist />
     </div>
   );
 }
@@ -662,7 +634,6 @@ function VoiceCard({
             </p>
             <p className="mt-2 text-sm leading-relaxed text-ink">{v.outbound}</p>
           </div>
-          <IncludedChecklist />
         </div>
       </div>
     </div>
