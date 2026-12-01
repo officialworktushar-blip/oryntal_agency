@@ -232,23 +232,6 @@
   }
 }
 
-@keyframes dw-wave {
-  0%,
-  100% {
-    transform: scaleY(0.55);
-    opacity: 0.6;
-  }
-  50% {
-    transform: scaleY(1);
-    opacity: 1;
-  }
-}
-
-.dw-wave-bar {
-  animation: dw-wave 1.1s ease-in-out infinite;
-  transform-origin: center;
-}
-
 @layer components {
   .container-x {
     @apply mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8;

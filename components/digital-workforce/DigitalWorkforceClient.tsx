@@ -4,7 +4,6 @@ import { useCallback, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, m } from "framer-motion";
 import {
-  AlertTriangle,
   ArrowRight,
   CalendarCheck,
   Check,
@@ -31,9 +30,7 @@ import {
   formatINR,
   type DeskPlan,
   type Industry,
-  type Mockup,
   type Mode,
-  type VoicePlan,
 } from "@/components/digital-workforce/data";
 import { cn } from "@/lib/cn";
 
@@ -48,134 +45,7 @@ function scrollToId(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-/* --------------------------------- Mockup -------------------------------- */
-
-function Waveform() {
-  const bars = [10, 16, 22, 14, 26, 18, 30, 20, 24, 14, 20, 12, 18, 10, 16, 22, 14, 20, 12, 16];
-  return (
-    <div className="flex h-8 items-center justify-center gap-[3px] rounded-lg bg-brand-wash/70 px-3 py-2">
-      {bars.map((h, i) => (
-        <span
-          key={i}
-          className="dw-wave-bar w-[3px] rounded-full bg-brand/70"
-          style={{ height: `${h}px`, animationDelay: `${i * 0.06}s` }}
-        />
-      ))}
-    </div>
-  );
-}
-
-function PlanMockup({ mockup }: { mockup: Mockup }) {
-  return (
-    <div className="overflow-hidden rounded-xl border border-line bg-white">
-      <div className="flex items-center justify-between border-b border-line bg-brand-wash/60 px-3.5 py-2.5">
-        <div className="flex min-w-0 items-center gap-2">
-          <span className="grid size-6 shrink-0 place-items-center rounded-md bg-brand text-white">
-            <Headphones className="size-3" />
-          </span>
-          <p className="truncate text-[11px] font-bold text-ink">{mockup.title}</p>
-        </div>
-        <span className="flex shrink-0 items-center gap-1.5 text-[10px] font-semibold text-muted">
-          <span className="relative flex size-1.5">
-            <span
-              className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-60"
-              style={{ background: GREEN }}
-            />
-            <span className="relative inline-flex size-1.5 rounded-full" style={{ background: GREEN }} />
-          </span>
-          {mockup.status}
-        </span>
-      </div>
-
-      <div className="space-y-2 p-3.5">
-        {mockup.blocks.map((b, i) => {
-          switch (b.t) {
-            case "in":
-              return (
-                <div key={i} className="max-w-[92%] rounded-xl rounded-tl-sm bg-brand-wash px-3 py-2">
-                  <p className="text-[9px] font-bold uppercase tracking-wide text-brand">{b.label}</p>
-                  <p className="mt-0.5 text-[11px] leading-snug text-ink">{b.text}</p>
-                </div>
-              );
-            case "out":
-              return (
-                <div key={i} className="ml-auto max-w-[92%] rounded-xl rounded-tr-sm bg-brand px-3 py-2">
-                  <p className="text-[9px] font-bold uppercase tracking-wide text-white/70">{b.label}</p>
-                  <p className="mt-0.5 text-[11px] leading-snug text-white">{b.text}</p>
-                </div>
-              );
-            case "call":
-              return (
-                <div
-                  key={i}
-                  className="flex items-start gap-2 rounded-lg border px-2.5 py-2"
-                  style={{
-                    borderColor: b.tone === "amber" ? "#FDE68A" : "#DADCE0",
-                    background: b.tone === "amber" ? AMBER_BG : "#fff",
-                  }}
-                >
-                  <Phone className="mt-0.5 size-3.5 shrink-0" style={{ color: b.tone === "amber" ? AMBER_TEXT : GREEN }} />
-                  <div className="min-w-0">
-                    <p className="text-[10px] font-bold text-ink">{b.label}</p>
-                    <p className="text-[10.5px] leading-snug text-muted">{b.text}</p>
-                  </div>
-                </div>
-              );
-            case "ok":
-              return (
-                <div key={i} className="flex items-start gap-2 text-[11px] font-medium text-ink">
-                  <Check className="mt-0.5 size-3.5 shrink-0" strokeWidth={3} style={{ color: GREEN }} />
-                  <span className="leading-snug">{b.text}</span>
-                </div>
-              );
-            case "warn":
-              return (
-                <div key={i} className="flex items-start gap-2 text-[11px] font-medium text-ink">
-                  <AlertTriangle className="mt-0.5 size-3.5 shrink-0" style={{ color: AMBER_TEXT }} />
-                  <span className="leading-snug">{b.text}</span>
-                </div>
-              );
-            case "pill":
-              return (
-                <div key={i} className="flex justify-center">
-                  <span
-                    className="rounded-full px-2.5 py-1 text-[10px] font-bold"
-                    style={{
-                      background:
-                        b.tone === "amber" ? AMBER_BG : b.tone === "brand" ? "rgb(var(--brand-wash-rgb))" : "rgba(0,176,144,0.12)",
-                      color: b.tone === "amber" ? AMBER_TEXT : b.tone === "brand" ? "rgb(var(--brand-dark-rgb))" : "#007a63",
-                    }}
-                  >
-                    {b.text}
-                  </span>
-                </div>
-              );
-            case "cal":
-              return (
-                <div key={i} className="flex items-start gap-2 rounded-lg border border-brand/25 bg-brand-wash/70 px-2.5 py-2">
-                  <CalendarCheck className="mt-0.5 size-3.5 shrink-0 text-brand" />
-                  <p className="text-[10.5px] font-semibold leading-snug text-ink">{b.text}</p>
-                </div>
-              );
-            case "wave":
-              return <Waveform key={i} />;
-            case "stat":
-              return (
-                <div key={i} className="flex items-center justify-between rounded-lg border border-line bg-brand-wash/50 px-2.5 py-2">
-                  <span className="text-[10px] font-semibold text-muted">{b.label}</span>
-                  <span className="text-[11px] font-extrabold tabular-nums text-ink">{b.value}</span>
-                </div>
-              );
-            default:
-              return null;
-          }
-        })}
-      </div>
-    </div>
-  );
-}
-
-/* ---------------------------------- Hero --------------------------------- */
+/* --------------------------------- Hero --------------------------------- */
 
 function FloatingPill({
   className,
@@ -511,7 +381,13 @@ function DeskCard({
       <p className="mt-1 text-sm text-muted">{plan.bestFor}</p>
 
       <div className="mt-4">
-        <PlanMockup mockup={plan.mockup} />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={`/mockups/${plan.id}.svg`}
+          alt={`${plan.name} dashboard preview`}
+          className="w-full rounded-xl border border-line"
+          loading="lazy"
+        />
       </div>
 
       <PricingBlock setup={plan.setup} monthly={plan.monthly} />
@@ -617,7 +493,13 @@ function VoiceCard({
           </ul>
 
           <div className="mt-4">
-            <PlanMockup mockup={v.mockup} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={`/mockups/${v.id}.svg`}
+              alt={`${v.name} dashboard preview`}
+              className="w-full rounded-xl border border-line"
+              loading="lazy"
+            />
           </div>
         </div>
 

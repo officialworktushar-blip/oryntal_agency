@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" font-family="DM Sans, system-ui, sans-serif">
+<defs>
+  <clipPath id="card"><rect x="8" y="8" width="624" height="404" rx="16"/></clipPath>
+</defs>
+<rect x="8" y="8" width="624" height="404" rx="16" fill="#FFFFFF" stroke="#E3E4E8"/>
+<g clip-path="url(#card)">
+  <rect x="8" y="8" width="624" height="60" fill="#F6F3FF"/>
+  <rect x="28" y="26" width="24" height="24" rx="7" fill="#673DE6"/>
+  <g transform="translate(33.5 31.5) scale(0.5416666666666666)"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" fill="#FFFFFF"/></g>
+  <text x="62" y="38" font-size="15" font-weight="700" fill="#1D1E20">IntakeNurturer Suite</text>
+  <circle cx="490" cy="34" r="4" fill="#00B090"/>
+  <circle cx="490" cy="34" r="7" fill="#00B090" opacity="0.2"/>
+  <text x="500" y="38" font-size="10.5" font-weight="600" fill="#6D7081">Live · event reminders running</text>
+  <rect x="24" y="76" width="592" height="40" rx="10" fill="#F6F3FF" stroke="#E3E4E8"/><text x="38" y="96" font-size="11" font-weight="600" fill="#6D7081">UK Spot Admission Fair</text><text x="602" y="100" font-size="12" font-weight="800" fill="#1D1E20" text-anchor="end">142 students confirmed</text><circle cx="36" cy="138" r="9" fill="rgba(0,176,144,0.12)"/><path d="M-4 0 l3 3 l6 -7" stroke="#00B090" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(36 138)"/><text x="54" y="142" font-size="12.5" font-weight="500" fill="#1D1E20">Auto-reminders sent · attendance up 38%</text><rect x="204.1" y="160" width="231.8" height="26" rx="13" fill="#F6F3FF"/><text x="320" y="177" font-size="10.5" font-weight="700" fill="#2F1C6A" text-anchor="middle">12 drop-offs re-activated this week</text>
+</g>
+</svg>
