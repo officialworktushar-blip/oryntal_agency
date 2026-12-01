@@ -990,11 +990,11 @@ function RoiSection() {
         <Reveal className="mx-auto max-w-2xl text-center">
           <span className="eyebrow">The Math</span>
           <h2 className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-            Why Pay ₹22,000/mo for 9-to-6 Staff Turnover?
+            Traditional Front-Desk vs. Your 24/7 Digital Workforce
           </h2>
           <p className="mt-3 text-muted">
-            One missed evening call or Sunday WhatsApp enquiry can be worth more
-            than a month of your digital front-desk.
+            See what changes when every call, message, and follow-up runs like
+            clockwork — day, night, and Sundays.
           </p>
         </Reveal>
         <Reveal delay={0.1} className="mx-auto mt-10 max-w-4xl">
