@@ -169,6 +169,7 @@ export const INDUSTRIES: Industry[] = [
     desk: [
       {
         id: "propdesk",
+        image: "/RS_Entry.webp",
         name: "PropDesk 24x7 Desk",
         tier: "entry",
         bestFor: "Brokers & builders fielding portal & social enquiries",
@@ -192,6 +193,7 @@ export const INDUSTRIES: Industry[] = [
       },
       {
         id: "sitevisit",
+        image: "/RS_Flagship.webp",
         name: "SiteVisit Closer Pro",
         tier: "flagship",
         bestFor: "Developers & brokers who live on site visits",
@@ -211,6 +213,7 @@ export const INDUSTRIES: Industry[] = [
       },
       {
         id: "brokerbridge",
+        image: "/RS_Growth.webp",
         name: "BrokerBridge Nurture Desk",
         tier: "mid",
         bestFor: "Long-cycle property sales & EOI follow-ups",
