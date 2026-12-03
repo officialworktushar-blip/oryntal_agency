@@ -25,6 +25,7 @@ export type PlanTier = "entry" | "flagship" | "mid";
 
 export type DeskPlan = {
   id: string;
+  image?: string;
   name: string;
   tier: PlanTier;
   bestFor: string;
@@ -74,6 +75,7 @@ export const INDUSTRIES: Industry[] = [
     desk: [
       {
         id: "patientpulse",
+        image: "/Health_Entry.webp",
         name: "PatientPulse Social Desk",
         tier: "entry",
         bestFor: "Clinics that live on Instagram & WhatsApp enquiries",
@@ -97,6 +99,7 @@ export const INDUSTRIES: Industry[] = [
       },
       {
         id: "cliniccare",
+        image: "/Health_Flagship.webp",
         name: "ClinicCare FrontDesk Pro",
         tier: "flagship",
         bestFor: "Multi-specialty clinics losing calls during peak hours",
@@ -116,6 +119,7 @@ export const INDUSTRIES: Industry[] = [
       },
       {
         id: "treattrack",
+        image: "/Health_Growth.webp",
         name: "TreatTrack Quote & Stock Manager",
         tier: "mid",
         bestFor: "Clinics with pending treatment quotes & inventory",

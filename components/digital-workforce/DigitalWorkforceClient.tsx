@@ -383,9 +383,9 @@ function DeskCard({
       <div className="mt-4">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={`/mockups/${plan.id}.svg`}
+          src={plan.image ?? `/mockups/${plan.id}.svg`}
           alt={`${plan.name} dashboard preview`}
-          className="w-full rounded-xl border border-line"
+          className="h-auto w-full rounded-xl border border-line object-contain"
           loading="lazy"
         />
       </div>
