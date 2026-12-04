@@ -9,7 +9,6 @@ import {
   Check,
   ChevronDown,
   Clock,
-  Headphones,
   Phone,
   ShieldCheck,
   Sparkles,
@@ -46,134 +45,6 @@ function scrollToId(id: string) {
 }
 
 /* --------------------------------- Hero --------------------------------- */
-
-function FloatingPill({
-  className,
-  delay,
-  children,
-}: {
-  className?: string;
-  delay: number;
-  children: React.ReactNode;
-}) {
-  return (
-    <m.div
-      initial={{ opacity: 0, y: 12, scale: 0.95 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ delay, duration: 0.5, ease: "easeOut" }}
-      className={cn(
-        "absolute z-10 flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-2 text-xs font-semibold text-ink shadow-card",
-        className,
-      )}
-    >
-      <span className="relative flex size-2">
-        <span
-          className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-60"
-          style={{ background: GREEN }}
-        />
-        <span className="relative inline-flex size-2 rounded-full" style={{ background: GREEN }} />
-      </span>
-      {children}
-    </m.div>
-  );
-}
-
-function HeroMockup() {
-  return (
-    <div className="relative mx-auto w-full max-w-md">
-      {/* Back card — calendar */}
-      <m.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.35 }}
-        className="absolute -right-4 top-16 hidden w-56 rotate-3 rounded-2xl border border-line bg-white p-4 shadow-pop sm:block"
-      >
-        <p className="flex items-center gap-1.5 text-[11px] font-bold text-ink">
-          <CalendarCheck className="size-3.5 text-brand" /> Tomorrow · Clinic Desk
-        </p>
-        <div className="mt-2.5 space-y-1.5">
-          {["9:00 AM — Follow-up call", "11:30 AM — Dr. Mehta consult", "4:00 PM — New patient"].map((s, i) => (
-            <div
-              key={s}
-              className={cn(
-                "rounded-lg px-2.5 py-1.5 text-[10.5px] font-medium",
-                i === 1 ? "bg-brand text-white" : "bg-brand-wash/70 text-muted",
-              )}
-            >
-              {s}
-            </div>
-          ))}
-        </div>
-      </m.div>
-
-      {/* Main card — conversation */}
-      <m.div
-        animate={{ y: [0, -8, 0] }}
-        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-        className="relative rounded-2xl border border-white/15 bg-white/95 p-5 shadow-pop backdrop-blur"
-      >
-        <div className="flex items-center justify-between border-b border-line pb-3">
-          <div className="flex items-center gap-2.5">
-            <span className="grid size-9 place-items-center rounded-xl bg-brand text-white">
-              <Headphones className="size-4" />
-            </span>
-            <div>
-              <p className="text-sm font-bold text-ink">ClinicCare FrontDesk Pro</p>
-              <p className="flex items-center gap-1.5 text-[11px] font-medium text-muted">
-                <span className="size-1.5 rounded-full" style={{ background: GREEN }} />
-                Live · answering calls now
-              </p>
-            </div>
-          </div>
-          <span className="rounded-full bg-brand-wash px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-brand">
-            Desk Active
-          </span>
-        </div>
-
-        <div className="mt-4 space-y-3">
-          <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-brand-wash px-3.5 py-2.5 text-[13px] text-ink">
-            <p className="font-semibold text-brand">Patient (WhatsApp)</p>
-            <p className="mt-0.5">Do you have a slot for a skin consultation tomorrow?</p>
-          </div>
-          <div className="ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-brand px-3.5 py-2.5 text-[13px] text-white">
-            <p className="font-semibold">24/7 Desk</p>
-            <p className="mt-0.5">
-              Yes! Dr. Sharma has 4:30 PM or 6:00 PM tomorrow. Which works for you?
-            </p>
-          </div>
-          <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-brand-wash px-3.5 py-2.5 text-[13px] text-ink">
-            <p className="font-semibold text-brand">Voice Call · 48 sec</p>
-            <p className="mt-0.5">Booked: Skin consultation, tomorrow 4:30 PM. Confirmed on calendar.</p>
-          </div>
-        </div>
-
-        <div className="mt-4 flex items-center justify-between rounded-xl border border-line bg-white px-3.5 py-2.5 text-[11px] font-medium text-muted">
-          <span className="flex items-center gap-1.5">
-            <Zap className="size-3.5" style={{ color: GREEN }} />
-            Synced to calendar · Lead #2481
-          </span>
-          <span className="flex items-center gap-1.5">
-            <Clock className="size-3.5" />
-            Replied in 8s
-          </span>
-        </div>
-      </m.div>
-
-      <FloatingPill className="-left-4 top-8 sm:-left-10" delay={0.9}>
-        <Phone className="size-3.5" style={{ color: GREEN }} />
-        Call Answered in 2 Rings
-      </FloatingPill>
-      <FloatingPill className="-right-3 top-1/2 sm:-right-8" delay={1.3}>
-        <CalendarCheck className="size-3.5" style={{ color: GREEN }} />
-        Slot Booked: 4:30 PM
-      </FloatingPill>
-      <FloatingPill className="-bottom-5 left-6" delay={1.7}>
-        <Sparkles className="size-3.5" style={{ color: GREEN }} />
-        WhatsApp Lead Qualified
-      </FloatingPill>
-    </div>
-  );
-}
 
 function Hero({ onDemo }: { onDemo: (sel: DemoSelection) => void }) {
   return (
@@ -289,7 +160,17 @@ function Hero({ onDemo }: { onDemo: (sel: DemoSelection) => void }) {
           transition={{ duration: 0.7, delay: 0.2 }}
           className="pb-10 lg:pb-0"
         >
-          <HeroMockup />
+          <div className="relative mx-auto aspect-[5/6] w-full max-w-sm overflow-hidden rounded-2xl border border-white/15 bg-white/95 shadow-pop">
+            <video
+              src="/ai_hero.webm"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              className="size-full object-cover"
+            />
+          </div>
         </m.div>
       </div>
 

@@ -10,7 +10,7 @@ export const videoSection = {
   placeholderLabel: "Add: 60-90s ORYNTAL intro / demo reel (MP4 + poster image)",
   placeholderHint:
     "Suggested shots: website build, WhatsApp order notification, AI chatbot answering a customer, dashboard.",
-  videoSrc: "/Hero_Video.webm",
+  videoSrc: "/hero2.webm",
   posterSrc: "",
 };
 
