@@ -2,8 +2,7 @@
 
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
-import { useReducedMotion } from "framer-motion";
-import { motion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
 type ShowcaseSlide = { src: string; alt: string; caption: string };
@@ -136,7 +135,7 @@ export default function BuildShowcase() {
             ? index === current ? "center" : "hidden"
             : getPosition(index, current);
           return (
-            <motion.div
+            <m.div
               key={slide.src}
               aria-hidden={position === "hidden"}
               initial={false}
@@ -163,7 +162,7 @@ export default function BuildShowcase() {
                   }
                 />
               )}
-            </motion.div>
+            </m.div>
           );
         })}
       </div>
@@ -175,7 +174,7 @@ export default function BuildShowcase() {
         <div className="flex min-h-[42px] flex-1 items-center rounded-[14px] bg-white px-3 text-xs leading-snug text-ink sm:min-h-[50px] sm:px-4 sm:text-sm">
           <span className="line-clamp-2">{showCaption ? typedCaption : ""}</span>
         </div>
-        <motion.span
+        <m.span
           animate={holding && !reducedMotion ? { scale: [1, 1.06, 1] } : { scale: 1 }}
           transition={{ duration: 1.6, repeat: holding && !reducedMotion ? Infinity : 0, ease: "easeInOut" }}
           className={`mr-1 grid size-9 shrink-0 place-items-center rounded-full bg-brand text-white sm:mr-1.5 sm:size-10 ${showCaption ? "opacity-100" : "opacity-0"}`}
@@ -183,7 +182,7 @@ export default function BuildShowcase() {
           aria-hidden="true"
         >
           <ArrowRight className="size-4" />
-        </motion.span>
+        </m.span>
       </div>
     </div>
   );

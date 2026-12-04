@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { Image as ImageIcon, ArrowRight } from "lucide-react";
 import { team } from "@/lib/content/team";
 
@@ -32,7 +32,7 @@ export default function Team() {
         </p>
 
         <div className="text-center">
-          <motion.p
+          <m.p
             className="inline-flex items-center gap-2.5 text-[13px] font-medium uppercase tracking-[0.2em] text-[#7FD3E8]"
             initial={reduceMotion ? false : { opacity: 0.6, y: 16 }}
             whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
@@ -46,9 +46,9 @@ export default function Team() {
               className="inline-block h-[9px] w-[9px] rounded-[1px] bg-[#7FD3E8]"
             />
             {team.eyebrow}
-          </motion.p>
+          </m.p>
 
-          <motion.h2
+          <m.h2
             id="team-title"
             className="mt-4 text-balance text-4xl font-normal leading-[1.1] tracking-[-0.03em] text-white md:text-5xl"
             initial={reduceMotion ? false : { opacity: 0.6, y: 16 }}
@@ -61,9 +61,9 @@ export default function Team() {
             }
           >
             {team.heading}
-          </motion.h2>
+          </m.h2>
 
-          <motion.p
+          <m.p
             className="mx-auto mt-4 max-w-2xl text-base text-white/75 md:text-lg"
             initial={reduceMotion ? false : { opacity: 0.6, y: 16 }}
             whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
@@ -75,12 +75,12 @@ export default function Team() {
             }
           >
             {team.sub}
-          </motion.p>
+          </m.p>
         </div>
 
         <div className="mt-12 grid gap-6 md:mt-14 md:grid-cols-3">
           {team.members.map((member, index) => (
-            <motion.div
+            <m.div
               key={member.id}
               className="mx-auto w-full max-w-[420px] md:max-w-none"
               initial={reduceMotion ? false : { opacity: 0.6, y: 30 }}
@@ -187,7 +187,7 @@ export default function Team() {
                   </p>
                 </div>
               </article>
-            </motion.div>
+            </m.div>
           ))}
         </div>
 
