@@ -360,6 +360,7 @@ export const INDUSTRIES: Industry[] = [
     desk: [
       {
         id: "edulead",
+        image: "/SA_Entry.webp",
         name: "EduLead Smart Qualifier",
         tier: "entry",
         bestFor: "Education consultancies on Instagram & Facebook",
@@ -387,6 +388,7 @@ export const INDUSTRIES: Industry[] = [
       },
       {
         id: "admitpilot",
+        image: "/SA_Flagship.webp",
         name: "AdmitPilot Counselor Desk",
         tier: "flagship",
         bestFor: "High-ticket consultancies chasing intakes & SOPs",
@@ -406,6 +408,7 @@ export const INDUSTRIES: Industry[] = [
       },
       {
         id: "intakenurturer",
+        image: "/SA_Growth.webp",
         name: "IntakeNurturer Suite",
         tier: "mid",
         bestFor: "Consultancies with webinar & fair lead drop-offs",
@@ -455,6 +458,7 @@ export const INDUSTRIES: Industry[] = [
     desk: [
       {
         id: "studiobook",
+        image: "/Salon_Entry.webp",
         name: "StudioBook Social Desk",
         tier: "entry",
         bestFor: "Salons & studios living on Instagram DMs",
@@ -478,6 +482,7 @@ export const INDUSTRIES: Industry[] = [
       },
       {
         id: "luxechair",
+        image: "/Salon_Flagship.webp",
         name: "LuxeChair Concierge Desk",
         tier: "flagship",
         bestFor: "Premium salons & boutique fitness studios",
@@ -497,6 +502,7 @@ export const INDUSTRIES: Industry[] = [
       },
       {
         id: "glowloop",
+        image: "/Salon_Growth.webp",
         name: "GlowLoop Membership Desk",
         tier: "mid",
         bestFor: "Studios with memberships & retail backbar",
