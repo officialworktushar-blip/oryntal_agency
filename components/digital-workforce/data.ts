@@ -263,6 +263,7 @@ export const INDUSTRIES: Industry[] = [
     desk: [
       {
         id: "detaildesk",
+        image: "/AD_Entry.webp",
         name: "DetailDesk Insta-to-Bay",
         tier: "entry",
         bestFor: "Detailing studios growing on Instagram reels",
@@ -286,6 +287,7 @@ export const INDUSTRIES: Industry[] = [
       },
       {
         id: "baymaster",
+        image: "/AD_Flagship.webp",
         name: "BayMaster Workshop Desk",
         tier: "flagship",
         bestFor: "Workshops juggling calls, bays & parts inventory",
@@ -305,6 +307,7 @@ export const INDUSTRIES: Industry[] = [
       },
       {
         id: "garageguard",
+        image: "/AD_Growth.webp",
         name: "GarageGuard Retention Desk",
         tier: "mid",
         bestFor: "Garages losing customers between service visits",
