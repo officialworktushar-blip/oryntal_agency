@@ -19,6 +19,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import DemoModal, { type DemoSelection } from "@/components/digital-workforce/DemoModal";
+import DemoVideos from "@/components/demo/DemoVideos";
 import Reveal from "@/components/Reveal";
 import {
   FAQS,
@@ -235,12 +236,10 @@ function PricingBlock({ setup, monthly }: { setup: number; monthly: number }) {
 
 function DeskCard({
   plan,
-  industry,
-  onDemo,
+  showHelper,
 }: {
   plan: DeskPlan;
-  industry: Industry;
-  onDemo: (sel: DemoSelection) => void;
+  showHelper?: boolean;
 }) {
   const flagship = plan.tier === "flagship";
   return (
@@ -273,16 +272,18 @@ function DeskCard({
 
       <PricingBlock setup={plan.setup} monthly={plan.monthly} />
 
-      <button
-        type="button"
-        onClick={() =>
-          onDemo({ industryId: industry.id, planName: plan.name, mode: "full" })
-        }
+      <a
+        href="#demo-videos"
         className={cn("mt-5 w-full", flagship ? "btn-primary" : "btn-secondary")}
       >
-        Book Live Demo
+        See the Demo
         <ArrowRight className="size-4" />
-      </button>
+      </a>
+      {showHelper && (
+        <p className="mt-2 text-center text-xs text-muted">
+          Instant: watch the demo now, no waiting.
+        </p>
+      )}
 
       <div className="my-5 border-t border-line" />
 
@@ -305,10 +306,10 @@ function DeskCard({
 
 function VoiceCard({
   industry,
-  onDemo,
+  showHelper,
 }: {
   industry: Industry;
-  onDemo: (sel: DemoSelection) => void;
+  showHelper?: boolean;
 }) {
   const v = industry.voice;
   return (
@@ -352,14 +353,15 @@ function VoiceCard({
             Includes up to {v.minutes.toLocaleString("en-IN")} calling mins/mo
           </span>
 
-          <button
-            type="button"
-            onClick={() => onDemo({ industryId: industry.id, planName: v.name, mode: "voice" })}
-            className="btn-primary mt-6 w-full"
-          >
-            Book Live Demo
+          <a href="#demo-videos" className="btn-primary mt-6 w-full">
+            See the Demo
             <ArrowRight className="size-4" />
-          </button>
+          </a>
+          {showHelper && (
+            <p className="mt-2 text-center text-xs text-muted">
+              Instant: watch the demo now, no waiting.
+            </p>
+          )}
 
           <p className="mt-4 text-[11px] font-bold uppercase tracking-[0.14em] text-muted">
             Core Team Capabilities
@@ -519,13 +521,11 @@ function IndustryShowcase({
   mode,
   onIndustry,
   onMode,
-  onDemo,
 }: {
   industry: Industry;
   mode: Mode;
   onIndustry: (id: string) => void;
   onMode: (m: Mode) => void;
-  onDemo: (sel: DemoSelection) => void;
 }) {
   return (
     <section id="industry-plans" className="scroll-mt-20 bg-brand-wash py-16 lg:py-24">
@@ -561,17 +561,16 @@ function IndustryShowcase({
             >
               {mode === "full" ? (
                 <div className="grid gap-6 lg:grid-cols-3">
-                  {industry.desk.map((plan) => (
+                  {industry.desk.map((plan, index) => (
                     <DeskCard
                       key={plan.id}
                       plan={plan}
-                      industry={industry}
-                      onDemo={onDemo}
+                      showHelper={index === 0}
                     />
                   ))}
                 </div>
               ) : (
-                <VoiceCard industry={industry} onDemo={onDemo} />
+                <VoiceCard industry={industry} showHelper />
               )}
             </m.div>
           </AnimatePresence>
@@ -991,8 +990,8 @@ export default function DigitalWorkforceClient() {
         mode={mode}
         onIndustry={selectIndustry}
         onMode={selectMode}
-        onDemo={openDemo}
       />
+      <DemoVideos />
       <MaintenanceSection />
       <RoiSection />
       <TimelineSection />
