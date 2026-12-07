@@ -421,7 +421,7 @@ function DemoCard({ item, index }: { item: DemoWallItem; index: number }) {
 }
 
 function FeedbackStack() {
-  return <TestimonialCarousel items={TESTIMONIALS} intervalMs={7000} />;
+  return <TestimonialCarousel items={TESTIMONIALS} intervalMs={5000} />;
 }
 
 function PhotoSpace({

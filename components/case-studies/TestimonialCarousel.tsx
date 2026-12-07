@@ -33,7 +33,7 @@ function ArrowRightIcon({ className }: { className?: string }) {
 
 export default function TestimonialCarousel({
   items,
-  intervalMs = 7000,
+  intervalMs = 5000,
 }: {
   items: TestimonialItem[];
   intervalMs?: number;
