@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
+import TestimonialCarousel from "@/components/case-studies/TestimonialCarousel";
 
 const title = "Case Studies | ORYNTAL";
 const description =
@@ -95,7 +96,7 @@ const TESTIMONIALS = [
 const LEFT_PHOTO = { src: "/Dipesh_NB.png", alt: "Dipesh" };
 const RIGHT_PHOTO = { src: "/Parth_NB.png", alt: "Parth" };
 
-const AVATAR_COLORS = ["#c9b8ff", "#a5e3dc", "#a9d8f5", "#fbd5b5"];
+
 
 const chipIcons = [
   // monitor / website
@@ -388,63 +389,8 @@ function DemoCard({ item, index }: { item: DemoWallItem; index: number }) {
   );
 }
 
-function TestimonialCard({
-  item,
-  index,
-}: {
-  item: (typeof TESTIMONIALS)[number];
-  index: number;
-}) {
-  return (
-    <article className="cxf-reveal rounded-[20px] bg-white p-[30px] shadow-[0_10px_40px_rgba(0,0,0,0.28)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_50px_rgba(124,92,232,0.30)]">
-      <span className="inline-flex rounded-full bg-[#f1edff] px-3.5 py-1 text-[13px] font-semibold text-[#5b3de0]">
-        {item.businessType}
-      </span>
-      <p className="mt-4 text-[18px] font-light leading-[1.5] text-[#0d0d0f] md:text-[20px]">
-        &ldquo;{item.quote}&rdquo;
-      </p>
-      <div className="mt-8 flex items-center gap-4">
-        <span
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-[14px] font-medium text-[#0d0d0f]"
-          style={{ background: AVATAR_COLORS[index % AVATAR_COLORS.length] }}
-        >
-          {item.initials}
-        </span>
-        <div className="min-w-0">
-          <p className="text-[18px] font-bold text-[#0d0d0f]">{item.name}</p>
-          <p className="text-[14px] text-[#6b6b76]">{item.role}</p>
-        </div>
-        {item.href ? (
-          <Link
-            href={item.href}
-            className="ml-auto inline-flex shrink-0 items-center gap-1 text-[15px] font-semibold text-[#5b3de0] underline-offset-4 transition-colors hover:text-[#3b2a9e] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5b3de0]/50"
-          >
-            Read the case study
-            <ArrowRightIcon className="size-4" />
-          </Link>
-        ) : null}
-      </div>
-    </article>
-  );
-}
-
 function FeedbackStack() {
-  return (
-    <div className="flex flex-col gap-5">
-      {TESTIMONIALS.map((item, index) => (
-        <TestimonialCard key={index} item={item} index={index} />
-      ))}
-      <p className="mt-10 text-center text-[16px] text-white/80">
-        Want to be our next case study?{" "}
-        <Link
-          href="/services/custom-proposal"
-          className="rounded-sm font-medium text-[#c4b5fd] underline underline-offset-4 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b7bff]"
-        >
-          Request a proposal
-        </Link>
-      </p>
-    </div>
-  );
+  return <TestimonialCarousel items={TESTIMONIALS} intervalMs={7000} />;
 }
 
 function PhotoSpace({
@@ -792,24 +738,7 @@ export default function CaseStudiesPage() {
               "radial-gradient(ellipse 45% 80% at 50% 100%, rgba(155,135,224,0.35) 0%, rgba(155,135,224,0) 70%)",
           }}
         />
-        <style>{`
-          @keyframes cxf-reveal {
-            from { opacity: 0; transform: translateY(24px); }
-            to { opacity: 1; transform: none; }
-          }
-          @media (prefers-reduced-motion: no-preference) {
-            @supports (animation-timeline: view()) {
-              .cxf-reveal {
-                animation: cxf-reveal linear both;
-                animation-timeline: view();
-                animation-range: entry 0% entry 45%;
-              }
-              .cxf-reveal:nth-of-type(2) { animation-range: entry 8% entry 52%; }
-              .cxf-reveal:nth-of-type(3) { animation-range: entry 16% entry 60%; }
-              .cxf-reveal:nth-of-type(4) { animation-range: entry 24% entry 68%; }
-            }
-          }
-        `}</style>
+
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-[900px] text-center">
