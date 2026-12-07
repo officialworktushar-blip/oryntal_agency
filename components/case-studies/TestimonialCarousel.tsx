@@ -144,24 +144,6 @@ export default function TestimonialCarousel({
         })}
       </div>
 
-      <div className="mt-8 flex items-center justify-center gap-2" aria-label="Testimonial position">
-        {items.map((_, index) => (
-          <button
-            key={index}
-            type="button"
-            aria-label={`Show testimonial ${index + 1}`}
-            aria-pressed={index === active}
-            onClick={() => setActive(index)}
-            className="h-2.5 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c4b5fd]"
-            style={{
-              width: index === active ? 28 : 10,
-              background:
-                index === active ? "#c4b5fd" : "rgba(255,255,255,0.35)",
-            }}
-          />
-        ))}
-      </div>
-
       <p className="mt-8 text-center text-[16px] text-white/80">
         Want to be our next case study?{" "}
         <Link
