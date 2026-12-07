@@ -19,9 +19,12 @@ export default function Footer() {
             />
           </Link>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
-            ORYNTAL builds websites, AI systems, and business automation for
-            growing businesses. Fixed-scope packages, or custom development when
-            your process is complex.
+            Whether you need a credible online presence to capture leads,
+            automated workflows to stop chasing orders and payments on
+            WhatsApp, or a custom system built for your scale—ORYNTAL replaces
+            manual chaos with practical digital operations. Clear pricing for
+            standard setups, tailored builds when you’ve outgrown off-the-shelf
+            tools.
           </p>
           <div className="mt-5 flex flex-col gap-1 text-sm text-muted">
             <a href={`mailto:${site.email}`} className="break-words transition-colors hover:text-brand">
