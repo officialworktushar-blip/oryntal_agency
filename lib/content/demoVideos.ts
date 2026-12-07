@@ -18,7 +18,7 @@ export interface DemoVideosContent {
 export const demoVideos: DemoVideosContent = {
   eyebrow: "SEE IT IN ACTION",
   heading: "Watch it work, right now",
-  sub: "Two real examples of what we build. Press play, no waiting and no sign-up.",
+  sub: "Three real examples of what we build. Press play, no waiting and no sign-up.",
   items: [
     {
       id: "multi-agent",
@@ -31,6 +31,12 @@ export const demoVideos: DemoVideosContent = {
       title: "WhatsApp Automation in action",
       caption: "Customer messages, replies and follow-ups handled automatically.",
       src: "/demoVid/WA_Auto.mp4",
+    },
+    {
+      id: "live-call",
+      title: "Live Call Handling in action",
+      caption: "A real customer call answered, qualified and booked automatically.",
+      src: "/demoVid/Live_Call.webm",
     },
   ],
   ctaLabel: "Talk to us about yours",

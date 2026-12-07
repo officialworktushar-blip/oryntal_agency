@@ -20,8 +20,10 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import MediaPlaceholder from "@/components/ui/MediaPlaceholder";
+import MuteToggle from "@/components/ui/MuteToggle";
 import StageHeader from "./StageHeader";
 import type { HowItWorksTab } from "@/lib/content/howItWorks";
+import { playWithSound } from "@/lib/video";
 
 const iconMap: Record<string, LucideIcon> = {
   CreditCard,
@@ -60,6 +62,7 @@ export default function LaunchShowcase({ tab, headingId }: LaunchShowcaseProps) 
   const [pageVisible, setPageVisible] = useState(true);
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const soundTried = useRef(false);
   const isInView = useInView(containerRef, { amount: 0.25 });
   const reduced = useReducedMotion() ?? false;
 
@@ -113,7 +116,12 @@ export default function LaunchShowcase({ tab, headingId }: LaunchShowcaseProps) 
       video.pause();
       return;
     }
-    video.play().catch(() => {});
+    if (!soundTried.current) {
+      soundTried.current = true;
+      void playWithSound(video);
+    } else {
+      video.play().catch(() => {});
+    }
   }, [isInView, pageVisible, reduced]);
 
   useEffect(() => {
@@ -243,7 +251,6 @@ export default function LaunchShowcase({ tab, headingId }: LaunchShowcaseProps) 
                       src={tab.videoSrc}
                       poster={tab.posterSrc || undefined}
                       autoPlay={!reduced}
-                      muted
                       loop
                       playsInline
                       preload="metadata"
@@ -265,6 +272,12 @@ export default function LaunchShowcase({ tab, headingId }: LaunchShowcaseProps) 
                       label={tab.media.label}
                       hint={tab.media.hint}
                       className="h-full w-full justify-end border-white/40 bg-transparent pb-12 text-white/85 [&>span:first-child]:hidden"
+                    />
+                  )}
+                  {hasVideo && (
+                    <MuteToggle
+                      videoRef={videoRef}
+                      className="absolute bottom-3 right-3 z-10"
                     />
                   )}
                 </div>

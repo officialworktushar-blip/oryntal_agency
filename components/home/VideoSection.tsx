@@ -11,7 +11,9 @@ import {
 } from "framer-motion";
 import { X } from "lucide-react";
 import MediaPlaceholder from "@/components/ui/MediaPlaceholder";
+import MuteToggle from "@/components/ui/MuteToggle";
 import { videoSection } from "@/lib/content/home";
+import { playWithSound } from "@/lib/video";
 
 const container: Variants = {
   hidden: {},
@@ -41,6 +43,7 @@ export default function VideoSection() {
   const triggerRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const soundTried = useRef(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const inView = useInView(containerRef, { amount: 0.5, once: false });
   const [tabVisible, setTabVisible] = useState(true);
@@ -77,7 +80,12 @@ export default function VideoSection() {
     const video = videoRef.current;
 
     if (shouldPlay) {
-      video.play().catch(() => {});
+      if (!soundTried.current) {
+        soundTried.current = true;
+        void playWithSound(video);
+      } else {
+        video.play().catch(() => {});
+      }
     } else {
       video.pause();
     }
@@ -154,11 +162,17 @@ export default function VideoSection() {
                 <video
                   ref={videoRef}
                   src={`${videoSection.videoSrc}#t=0.1`}
-                  muted
                   loop
                   playsInline
                   preload="metadata"
                   className="aspect-video w-full rounded-3xl object-cover"
+                />
+              )}
+
+              {hasVideo && (
+                <MuteToggle
+                  videoRef={videoRef}
+                  className="absolute bottom-3 right-3 z-10"
                 />
               )}
 

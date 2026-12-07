@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, m } from "framer-motion";
 import {
@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import DemoModal, { type DemoSelection } from "@/components/digital-workforce/DemoModal";
 import DemoVideos from "@/components/demo/DemoVideos";
+import MuteToggle from "@/components/ui/MuteToggle";
 import Reveal from "@/components/Reveal";
 import {
   FAQS,
@@ -33,6 +34,7 @@ import {
   type Mode,
 } from "@/components/digital-workforce/data";
 import { cn } from "@/lib/cn";
+import { playWithSound } from "@/lib/video";
 
 const VALID_INDUSTRY_IDS = new Set(INDUSTRIES.map((i) => i.id));
 const VALID_MODES = new Set<Mode>(["full", "voice"]);
@@ -48,6 +50,14 @@ function scrollToId(id: string) {
 /* --------------------------------- Hero --------------------------------- */
 
 function Hero({ onDemo }: { onDemo: (sel: DemoSelection) => void }) {
+  const heroVideoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = heroVideoRef.current;
+    if (!video) return;
+    void playWithSound(video);
+  }, []);
+
   return (
     <section className="relative overflow-hidden text-white">
       <div
@@ -163,13 +173,17 @@ function Hero({ onDemo }: { onDemo: (sel: DemoSelection) => void }) {
         >
           <div className="relative mx-auto aspect-[5/6] w-full max-w-sm overflow-hidden rounded-2xl border border-white/15 bg-white/95 shadow-pop">
             <video
+              ref={heroVideoRef}
               src="/ai_hero.webm"
               autoPlay
-              muted
               loop
               playsInline
               preload="metadata"
               className="size-full object-cover"
+            />
+            <MuteToggle
+              videoRef={heroVideoRef}
+              className="absolute bottom-3 right-3 z-10"
             />
           </div>
         </m.div>
