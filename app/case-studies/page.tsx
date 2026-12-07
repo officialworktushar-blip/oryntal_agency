@@ -92,8 +92,8 @@ const TESTIMONIALS = [
 ];
 
 // To add photos, put transparent PNG or WebP cut-outs in /public/testimonials/ and set src, for example "/testimonials/client-left.png".
-const LEFT_PHOTO = { src: "", alt: "" };
-const RIGHT_PHOTO = { src: "", alt: "" };
+const LEFT_PHOTO = { src: "/Dipesh_NB.png", alt: "Dipesh" };
+const RIGHT_PHOTO = { src: "/Parth_NB.png", alt: "Parth" };
 
 const AVATAR_COLORS = ["#c9b8ff", "#a5e3dc", "#a9d8f5", "#fbd5b5"];
 
