@@ -84,12 +84,43 @@ const STUDY_GRADIENTS = [
   "linear-gradient(135deg, #4c1d95 0%, #8b7bff 100%)",
 ];
 
-// PLACEHOLDER: replace with real client quotes, with the client's permission, before publishing.
 const TESTIMONIALS = [
-  { businessType: "Online store", quote: "Add a real client quote here about their website or online store, in their own words.", name: "Client name", initials: "CN", role: "Owner, retail business", href: "" },
-  { businessType: "Clinic", quote: "Add a real client quote here about bookings, reminders or WhatsApp replies.", name: "Client name", initials: "CN", role: "Clinic owner", href: "" },
-  { businessType: "Wholesale business", quote: "Add a real client quote here about order tracking or supplier sourcing.", name: "Client name", initials: "CN", role: "Founder, wholesale business", href: "" },
-  { businessType: "Working with ORYNTAL", quote: "Add a real client quote here about the process: the clear proposal, the updates and the delivery.", name: "Client name", initials: "CN", role: "Business owner", href: "" },
+  {
+    businessType: "DOOH advertising platform",
+    quote:
+      "Oryntal built a proper industry-level DOOH advertising platform for us. From screen management to campaign booking, everything works smoothly and feels built to scale. Their technical execution really stood out.",
+    name: "Kuldeep Arya",
+    initials: "KA",
+    role: "Founder, DOOH Advertising Platform",
+    href: "",
+  },
+  {
+    businessType: "Website & mobile app",
+    quote:
+      "We needed both a website and a mobile app for SERVICEASY so customers could quickly book ambulance and healthcare services without any friction. Oryntal delivered a fast, reliable system that handles bookings effortlessly.",
+    name: "Mr. Bhavesh",
+    initials: "MB",
+    role: "Owner, SERVICEASY",
+    href: "",
+  },
+  {
+    businessType: "E-commerce store",
+    quote:
+      "For KAVIOUR, I wanted an e-commerce store that actually matched our brand aesthetic—modern, bold, and smooth on mobile. Oryntal nailed the design, and their ongoing tech support keeps everything running without a hitch.",
+    name: "Mr. Kartik",
+    initials: "MK",
+    role: "Founder, KAVIOUR",
+    href: "",
+  },
+  {
+    businessType: "Brand website",
+    quote:
+      "Resin art is all about fine details, and Oryntal captured that exact luxury feel in our website for Etch Luxury. Customers love how clean the browsing experience is, and showcasing our pieces online has become so much easier.",
+    name: "Pragya Jain",
+    initials: "PJ",
+    role: "Founder, Etch Luxury",
+    href: "",
+  },
 ];
 
 // To add photos, put transparent PNG or WebP cut-outs in /public/testimonials/ and set src, for example "/testimonials/client-left.png".

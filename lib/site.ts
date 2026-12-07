@@ -11,7 +11,7 @@ export const site = {
   tagline: "Orient Your Business.",
   description:
     "ORYNTAL builds websites, AI systems, and business automation for growing businesses. Packages from ₹30,000.",
-  email: "hello@oryntal.com",
+  email: "contact@oryntal.in",
   // TODO: replace with the real business phone number before launch.
   phone: "",
   location: "Remote-first · Serving clients worldwide",

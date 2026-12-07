@@ -17,6 +17,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { contactForm } from "@/lib/content/contactForm";
+import { site } from "@/lib/site";
 
 interface FormValues {
   name: string;
@@ -64,9 +65,35 @@ function inputClass(hasError: boolean) {
 }
 
 async function submitEnquiry(payload: EnquiryPayload): Promise<void> {
-  // TODO: connect to your email/CRM/API. For now it resolves immediately.
-  await Promise.resolve();
-  void payload;
+  const response = await fetch(
+    `https://formsubmit.co/ajax/${encodeURIComponent(site.email)}`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        _subject: `New enquiry from ${payload.name} - ${payload.domain || "ORYNTAL"}`,
+        _template: "table",
+        _captcha: "false",
+        name: payload.name,
+        business: payload.business,
+        email: payload.email,
+        phone: payload.phone,
+        domain: payload.domain,
+        options: payload.options.join(", ") || "-",
+        message: payload.message || "-",
+        emi_interest: payload.emi ? "Yes" : "No",
+        consent: payload.consent ? "Yes" : "No",
+        source: payload.source,
+      }),
+    },
+  );
+
+  if (!response.ok) {
+    throw new Error("Failed to send enquiry");
+  }
 }
 
 export default function EnquiryForm() {
@@ -81,6 +108,7 @@ export default function EnquiryForm() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<"idle" | "sent">("idle");
   const [sending, setSending] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   const didPrefill = useRef(false);
   const successTitleRef = useRef<HTMLHeadingElement>(null);
@@ -287,6 +315,7 @@ export default function EnquiryForm() {
     }
 
     setErrors({});
+    setSubmitError("");
     setSending(true);
 
     const payload: EnquiryPayload = {
@@ -302,11 +331,16 @@ export default function EnquiryForm() {
       source: "contact-page",
     };
 
-    await submitEnquiry(payload);
-    await new Promise((resolve) => setTimeout(resolve, 400));
-
-    setSending(false);
-    setStatus("sent");
+    try {
+      await submitEnquiry(payload);
+      setStatus("sent");
+    } catch {
+      setSubmitError(
+        `Could not send right now. Please email ${site.email} directly.`,
+      );
+    } finally {
+      setSending(false);
+    }
   }
 
   function resetForm() {
@@ -875,6 +909,12 @@ export default function EnquiryForm() {
                       )}
                     </div>
 
+                    {submitError ? (
+                      <p role="alert" className="mt-4 text-[13px] text-red-600">
+                        {submitError}
+                      </p>
+                    ) : null}
+
                     <div className="mt-8 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
                       <button
                         type="button"
@@ -909,6 +949,15 @@ export default function EnquiryForm() {
         <p className="mt-6 flex items-center justify-center gap-2 text-center text-sm text-[#1D1E20]/65">
           <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
           {contactForm.reassurance}
+        </p>
+        <p className="mt-3 text-center text-sm text-[#1D1E20]/65">
+          Or email us at{" "}
+          <a
+            href={`mailto:${site.email}`}
+            className="font-medium text-[#673DE6] underline-offset-4 hover:underline"
+          >
+            {site.email}
+          </a>
         </p>
       </div>
     </section>
