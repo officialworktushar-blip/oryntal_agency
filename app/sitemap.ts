@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { caseStudies } from "@/lib/content/caseStudies";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://oryntal.com";
@@ -23,10 +24,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/legal/refunds", priority: 0.3, changeFrequency: "yearly" as const },
   ];
 
-  return routes.map((route) => ({
-    url: `${base}${route.path}`,
-    lastModified,
-    changeFrequency: route.changeFrequency,
-    priority: route.priority,
+  const caseStudyRoutes: MetadataRoute.Sitemap = caseStudies.map((study) => ({
+    url: `${base}/case-studies/${study.slug}`,
+    lastModified: new Date(study.dateISO),
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
   }));
+
+  return [
+    ...routes.map((route) => ({
+      url: `${base}${route.path}`,
+      lastModified,
+      changeFrequency: route.changeFrequency,
+      priority: route.priority,
+    })),
+    ...caseStudyRoutes,
+  ];
 }
