@@ -30,6 +30,8 @@ const CASE_STUDIES = [
   { date: "Add date", businessType: "Retail business", thumbTitle: "Online store with payments and WhatsApp updates", title: "An online store with payments and WhatsApp order updates", excerpt: "From a simple requirement to a working store, built around how the business sells.", icon: "store", image: "/cs1.webp", href: "" },
   { date: "Add date", businessType: "Clinic", thumbTitle: "Bookings and reminders on autopilot", title: "Clinic bookings and automatic reminders", excerpt: "Fewer missed appointments and faster replies to patient enquiries.", icon: "calendar", image: "/cs2.webp", href: "" },
   { date: "Add date", businessType: "Wholesale business", thumbTitle: "Orders and sourcing without spreadsheets", title: "Order tracking and supplier sourcing for a wholesale business", excerpt: "One place to track orders, chase payments and find the right suppliers.", icon: "truck", image: "/cs3.webp", href: "" },
+  { date: "Add date", businessType: "DOOH advertising platform", thumbTitle: "DOOH platform for screens and campaign booking", title: "A DOOH advertising platform for screen and campaign management", excerpt: "A platform to manage screens, book campaigns, and scale digital out-of-home advertising operations.", icon: "store", image: "/DOOH.webp", href: "" },
+  { date: "Add date", businessType: "Healthcare services", thumbTitle: "Ambulance and healthcare booking platform", title: "Website and mobile app for ambulance and healthcare bookings", excerpt: "A fast, reliable booking experience for ambulance and healthcare services, built for quick customer action.", icon: "calendar", image: "/Serviceasy.webp", href: "" },
 ];
 
 type DemoShot = {
