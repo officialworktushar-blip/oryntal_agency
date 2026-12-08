@@ -50,21 +50,31 @@ type DemoVisual = {
   height: number;
 };
 
-type DemoWallItem = DemoShot | DemoNote | DemoVisual;
+type DemoVideo = {
+  kind: "video";
+  label: string;
+  title: string;
+  src: string;
+  height: number;
+};
+
+type DemoWallItem = DemoShot | DemoNote | DemoVisual | DemoVideo;
 
 const demoWall: DemoWallItem[] = [
-  { kind: "shot", label: "Online store", title: "Jewellery store", shotName: "jewellery-store", height: 360, alt: "Jewellery store website design", image: "" },
+  { kind: "shot", label: "Online store", title: "Jewellery store", shotName: "jewellery-store", height: 360, alt: "Jewellery store website design", image: "/website-sampleworks/product-page.webp" },
   { kind: "note", title: "Built around your business", text: "Every site starts from your services, products and requirements, not a generic template.", height: 300 },
-  { kind: "shot", label: "Online store", title: "Resin art studio", shotName: "resin-art-studio", height: 360, alt: "Resin art studio website design", image: "" },
+  { kind: "shot", label: "Online store", title: "Resin art studio", shotName: "resin-art-studio", height: 360, alt: "Resin art studio website design", image: "/website-sampleworks/UI.webp" },
   { kind: "visual", title: "E-commerce", subtitle: "Online stores built around your products", height: 500 },
   { kind: "visual", title: "Service businesses", subtitle: "Websites that turn visitors into enquiries", height: 460 },
-  { kind: "shot", label: "Bookings and replies", title: "Clinic", shotName: "clinic", height: 340, alt: "Clinic website design", image: "" },
+  { kind: "shot", label: "Bookings and replies", title: "Clinic", shotName: "clinic", height: 340, alt: "Clinic website design", image: "/website-sampleworks/customer Panel.webp" },
   { kind: "note", title: "Ready for what comes next", text: "Lead capture, WhatsApp and integrations can be connected from day one, so your site grows with you.", height: 300 },
-  { kind: "shot", label: "Bookings and reviews", title: "Salon", shotName: "salon", height: 340, alt: "Salon website design", image: "" },
-  { kind: "shot", label: "Online store", title: "Candle shop", shotName: "candle-shop", height: 340, alt: "Candle shop website design", image: "" },
-  { kind: "shot", label: "Listings and enquiries", title: "Real estate broker", shotName: "real-estate-broker", height: 360, alt: "Real estate broker website design", image: "" },
-  { kind: "shot", label: "Menu and orders", title: "Cafe and restaurant", shotName: "cafe-and-restaurant", height: 360, alt: "Cafe and restaurant website design", image: "" },
-  { kind: "shot", label: "Portfolio", title: "Personal portfolio", shotName: "personal-portfolio", height: 340, alt: "Personal portfolio website design", image: "" },
+  { kind: "shot", label: "Bookings and reviews", title: "Salon", shotName: "salon", height: 340, alt: "Salon website design", image: "/website-sampleworks/mobile-app-screen.webp" },
+  { kind: "shot", label: "Online store", title: "Candle shop", shotName: "candle-shop", height: 340, alt: "Candle shop website design", image: "/website-sampleworks/business_website.webp" },
+  { kind: "shot", label: "Listings and enquiries", title: "Real estate broker", shotName: "real-estate-broker", height: 360, alt: "Real estate broker website design", image: "/website-sampleworks/webapp.webp" },
+  { kind: "shot", label: "Menu and orders", title: "Cafe and restaurant", shotName: "cafe-and-restaurant", height: 360, alt: "Cafe and restaurant website design", image: "/website-sampleworks/admin panel.webp" },
+  { kind: "shot", label: "Portfolio", title: "Personal portfolio", shotName: "personal-portfolio", height: 340, alt: "Personal portfolio website design", image: "/website-sampleworks/SaaS Product.webp" },
+  { kind: "video", label: "WhatsApp automation", title: "WhatsApp automation in action", src: "/demoVid/WA_Auto.mp4", height: 360 },
+  { kind: "video", label: "Multi-agent system", title: "Multi-agent system in action", src: "/demoVid/RS_MultiAgent.mp4", height: 360 },
 ];
 
 const demoColumns: DemoWallItem[][] = [[], [], [], []];
@@ -152,6 +162,39 @@ function ArrowDownIcon({ className }: { className?: string }) {
 
 function DemoCard({ item, index }: { item: DemoWallItem; index: number }) {
   const heightStyle = { "--dw-h": `${item.height}px` } as CSSProperties;
+
+  if (item.kind === "video") {
+    return (
+      <article
+        className="dw-card group relative overflow-hidden rounded-[22px] bg-[#0c0726] text-white"
+        style={heightStyle}
+      >
+        <video
+          src={item.src}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-label={item.title}
+          className="dw-rise absolute inset-0 h-full w-full object-cover"
+        />
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent"
+        />
+        <div className="relative flex h-full flex-col justify-end p-6">
+          <span className="flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.16em] text-white/80">
+            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[#9B8CFF]" />
+            {item.label}
+          </span>
+          <h3 className="mt-2 text-[20px] font-medium leading-snug text-white">
+            {item.title}
+          </h3>
+        </div>
+      </article>
+    );
+  }
 
   if (item.kind === "note") {
     return (
