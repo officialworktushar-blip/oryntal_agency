@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Sparkles } from "lucide-react";
 import MediaPlaceholder from "@/components/ui/MediaPlaceholder";
@@ -33,19 +34,31 @@ export default function AssistantCard({
       style={{ backgroundColor: assistant.bg }}
     >
       <div className="relative">
-        <MediaPlaceholder
-          variant="shot"
-          type="image"
-          aspect="1/1"
-          label={assistant.shotLabel}
-          hint={shotHint}
-          src={assistant.src}
-          alt={assistant.alt}
-          icon={assistant.icon}
-          tint={assistant.bg}
-          sizes="(min-width: 1024px) 360px, (min-width: 768px) 330px, 285px"
-          className="w-full rounded-[16px]"
-        />
+        <div className="relative aspect-square overflow-hidden rounded-[16px]">
+          {assistant.src ? (
+            <Image
+              src={assistant.src}
+              alt={assistant.alt}
+              fill
+              sizes="(min-width:1024px) 360px, 285px"
+              loading="lazy"
+              className="object-cover object-[center_top]"
+            />
+          ) : (
+            <MediaPlaceholder
+              variant="shot"
+              type="image"
+              aspect="1/1"
+              label={assistant.shotLabel}
+              hint={shotHint}
+              alt={assistant.alt}
+              icon={assistant.icon}
+              tint={assistant.bg}
+              sizes="(min-width:1024px) 360px, 285px"
+              className="h-full w-full rounded-[16px]"
+            />
+          )}
+        </div>
         {subscription.enabled ? (
           <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold text-[#1D1E20] shadow-[0_4px_12px_rgba(20,20,60,0.10)] backdrop-blur">
             <span aria-hidden="true" className="size-1.5 rounded-full bg-[#F5A623]" />

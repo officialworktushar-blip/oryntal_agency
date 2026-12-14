@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
@@ -160,6 +161,88 @@ function FlowDiagram({ steps }: { steps: CaseStudy["flow"] }) {
   );
 }
 
+function CaseStudyShowcase({ study }: { study: CaseStudy }) {
+  const reduce = useReducedMotion() ?? false;
+
+  return (
+    <motion.div
+      initial={reduce ? false : { opacity: 0.4, y: 28, scale: 0.97 }}
+      whileInView={reduce ? undefined : { opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{ duration: 0.7, ease: "easeOut" }}
+      className="relative mx-auto max-w-5xl"
+    >
+      <motion.div
+        aria-hidden
+        className="pointer-events-none absolute -inset-6 rounded-[44px] blur-3xl"
+        style={{
+          background:
+            "radial-gradient(60% 60% at 50% 50%, rgba(103,61,230,0.55) 0%, rgba(106,63,224,0.18) 55%, transparent 75%)",
+        }}
+        animate={reduce ? undefined : { opacity: [0.45, 0.75, 0.45] }}
+        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+      />
+
+      <motion.figure
+        className="relative overflow-hidden rounded-3xl border border-[#E3DBFF] bg-[#0B0720] shadow-[0_30px_80px_-30px_rgba(43,26,122,0.55)]"
+        animate={reduce ? undefined : { y: [0, -8, 0] }}
+        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+      >
+        <div className="flex items-center gap-2 border-b border-white/10 bg-white/[0.06] px-4 py-3">
+          <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-[#FF6B6B]/80" />
+          <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-[#FFD166]/80" />
+          <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-[#4ADE80]/80" />
+          <span className="ml-3 flex-1 truncate rounded-full bg-white/10 px-3 py-1 text-[11px] text-white/60">
+            oryntal.in / {study.slug}
+          </span>
+        </div>
+
+        <div className="group relative aspect-[16/10] w-full overflow-hidden">
+          <motion.div
+            className="absolute inset-0"
+            whileHover={reduce ? undefined : { scale: 1.03 }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+          >
+            <Image
+              src={study.image.src}
+              alt={study.image.alt}
+              fill
+              priority
+              sizes="(min-width:1024px) 1024px, 100vw"
+              className="object-cover object-top"
+            />
+          </motion.div>
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0720]/50 via-transparent to-transparent"
+          />
+          {!reduce && (
+            <motion.span
+              aria-hidden
+              className="pointer-events-none absolute inset-y-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent mix-blend-overlay"
+              initial={{ x: "-150%" }}
+              animate={{ x: "450%" }}
+              transition={{
+                duration: 3.2,
+                repeat: Infinity,
+                repeatDelay: 3.5,
+                ease: "easeInOut",
+              }}
+            />
+          )}
+        </div>
+
+        <figcaption className="flex flex-wrap items-center justify-between gap-3 bg-[#0B0720] px-5 py-4 text-white">
+          <span className="text-sm text-white/75">{study.image.alt}</span>
+          <span className="rounded-full bg-white/10 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.14em] text-white/80">
+            {study.category}
+          </span>
+        </figcaption>
+      </motion.figure>
+    </motion.div>
+  );
+}
+
 function RevealSection({
   children,
   className,
@@ -306,6 +389,13 @@ export default function CaseStudyDetail({
             <FlowDiagram steps={study.flow} />
           </div>
         </header>
+
+        <RevealSection
+          ariaLabel="Project preview"
+          className="relative bg-white px-4 pb-2 pt-12 sm:px-6 md:pt-16 lg:px-8"
+        >
+          <CaseStudyShowcase study={study} />
+        </RevealSection>
 
         <RevealSection
           ariaLabel="Summary"

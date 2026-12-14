@@ -18,6 +18,10 @@ export interface CaseStudy {
   featured: boolean;
   dateISO: string;
   dateLabel: string;
+  image: {
+    src: string;
+    alt: string;
+  };
   category: string;
   title: string;
   subtitle: string;
@@ -38,6 +42,10 @@ export const caseStudies: CaseStudy[] = [
     featured: true,
     dateISO: "2026-09-15",
     dateLabel: "Sep 2026",
+    image: {
+      src: "/DOOH.webp",
+      alt: "DOOH advertising platform dashboard for screen and campaign management",
+    },
     category: "DOOH advertising platform",
     title: "A DOOH advertising platform for screen and campaign management",
     subtitle:
@@ -155,6 +163,10 @@ export const caseStudies: CaseStudy[] = [
     featured: true,
     dateISO: "2026-08-12",
     dateLabel: "Aug 2026",
+    image: {
+      src: "/Serviceasy.webp",
+      alt: "SERVICEASY website and mobile app for ambulance and healthcare bookings",
+    },
     category: "Healthcare services",
     title: "Website and mobile app for ambulance and healthcare bookings",
     subtitle:
@@ -271,6 +283,10 @@ export const caseStudies: CaseStudy[] = [
     featured: false,
     dateISO: "2025-06-10",
     dateLabel: "Jun 2025",
+    image: {
+      src: "/cs1.webp",
+      alt: "Online store with payments and WhatsApp order updates",
+    },
     category: "Retail business",
     title: "An online store with payments and WhatsApp order updates",
     subtitle:
@@ -386,6 +402,10 @@ export const caseStudies: CaseStudy[] = [
     featured: false,
     dateISO: "2025-03-18",
     dateLabel: "Mar 2025",
+    image: {
+      src: "/cs2.webp",
+      alt: "Clinic booking website with automatic appointment reminders",
+    },
     category: "Clinic",
     title: "Clinic bookings and automatic reminders",
     subtitle: "Fewer missed appointments and faster replies to patient enquiries.",
@@ -500,6 +520,10 @@ export const caseStudies: CaseStudy[] = [
     featured: false,
     dateISO: "2024-09-20",
     dateLabel: "Sep 2024",
+    image: {
+      src: "/cs3.webp",
+      alt: "Wholesale order tracking and supplier sourcing system",
+    },
     category: "Wholesale business",
     title: "Order tracking and supplier sourcing for a wholesale business",
     subtitle:
