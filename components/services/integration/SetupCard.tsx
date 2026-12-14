@@ -7,8 +7,8 @@ import {
   Table2,
   BarChart3,
   Cable,
+  type LucideIcon,
 } from "lucide-react";
-import { cn } from "@/lib/cn";
 
 type SetupItem = {
   id: string;
@@ -21,7 +21,7 @@ type SetupItem = {
   icon: string;
 };
 
-const ICONS = {
+const ICONS: Record<string, LucideIcon> = {
   PackageCheck,
   MessageCircle,
   Contact,
@@ -29,10 +29,10 @@ const ICONS = {
   Table2,
   BarChart3,
   Cable,
-} as const;
+};
 
 export default function SetupCard({ item }: { item: SetupItem }) {
-  const Icon = (ICONS as any)[item.icon] || Cable;
+  const Icon = ICONS[item.icon] ?? Cable;
 
   return (
     <article

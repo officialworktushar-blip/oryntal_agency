@@ -2,6 +2,10 @@ import type { LucideIcon } from "lucide-react";
 import {
   MessagesSquare,
   Mic,
+  BookOpen,
+  Brain,
+  Eye,
+  Workflow,
   PackageCheck,
   Target,
 } from "lucide-react";

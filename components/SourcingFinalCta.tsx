@@ -40,7 +40,7 @@ export default function SourcingFinalCta({
         {/* Content */}
         <div className="relative z-10">
           <h2 className="font-medium tracking-tight leading-[1.1] text-white text-[32px] sm:text-[44px] lg:text-[56px] max-w-[900px] mx-auto">
-            Ready to simplify your sourcing? Let's find the right partners.
+            Ready to simplify your sourcing? Let&apos;s find the right partners.
           </h2>
           <Link
             href={href}

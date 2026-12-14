@@ -119,7 +119,42 @@ const marquee = [
   "Automate your daily processes",
 ];
 
-export const integration: IntegrationContent = {
+export type IntegrationSetupItem = {
+  id: string;
+  name: string;
+  outcome: string;
+  tags: string[];
+  bg: string;
+  shotLabel: string;
+  alt: string;
+  icon: string;
+};
+
+export type IntegrationSetups = {
+  eyebrow: string;
+  heading: string;
+  sub: string;
+  note: string;
+  cta: IntegrationCta;
+  trust: string;
+  items: IntegrationSetupItem[];
+};
+
+export type IntegrationTools = {
+  headingLine1: string;
+  headingLine2: string;
+  sub: string;
+  rowALabel: string;
+  rowBLabel: string;
+  note: string;
+  cta: IntegrationCta;
+  trust: string;
+};
+
+export const integration: IntegrationContent & {
+  tools: IntegrationTools;
+  setups: IntegrationSetups;
+} = {
   eyebrow: "Software, API & System Integration",
   h1: "Your business tools, working as one system.",
   sub: "We connect your payments, WhatsApp, CRM, data, and the platforms you already use, so information flows on its own and your team stops copying details between apps.",
@@ -236,17 +271,5 @@ export const integration: IntegrationContent = {
       },
     ],
   },
-} as IntegrationContent & {
-  tools: {
-    headingLine1: string;
-    headingLine2: string;
-    sub: string;
-    rowALabel: string;
-    rowBLabel: string;
-    note: string;
-    cta: { label: string; href: string };
-    trust: string;
-  };
-  setups: any;
 };
 

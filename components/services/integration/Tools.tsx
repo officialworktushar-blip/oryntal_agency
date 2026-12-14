@@ -53,10 +53,10 @@ function Rail({ tools, label, speed, durationVar, trackClass, offset = false }: 
   }, [repeat, speed]);
 
   const copies = Array.from({ length: repeat * 2 }, (_, copy) => copy);
-  const trackStyle = {
+  const trackStyle: CSSProperties & Record<string, string> = {
     ...(duration ? { [durationVar]: `${duration}s` } : {}),
     ...(offset ? { marginLeft: "-60px" } : {}),
-  } as CSSProperties;
+  };
 
   return (
     <div className="tools-row">
@@ -81,7 +81,7 @@ function Rail({ tools, label, speed, durationVar, trackClass, offset = false }: 
 }
 
 export default function Tools() {
-  const tools: any = (integration as any).tools;
+  const { tools } = integration;
   const sectionRef = useRef<HTMLElement>(null);
   const [offscreen, setOffscreen] = useState(false);
   const [holding, setHolding] = useState(false);

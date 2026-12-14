@@ -1,15 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { cn } from "@/lib/cn";
 import { RevealGroup as Reveal, revealStyle } from "../ai-dev/RevealGroup";
 import SetupCard from "./SetupCard";
 import { integration } from "@/lib/content/services/integration";
 import { ShieldCheck } from "lucide-react";
 
 export default function Setups() {
-  const setups = (integration as any).setups;
-  const items = setups?.items || [];
+  const { setups } = integration;
+  const items = setups.items;
 
   return (
     <section

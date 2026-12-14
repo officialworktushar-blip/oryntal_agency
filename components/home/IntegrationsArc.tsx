@@ -73,19 +73,20 @@ const IND_LOOP_S = 105;
 const IND_SAMPLE_N = 220;
 const IND_DESKTOP_COUNT = 6;
 
-function indPos(t: number): { x: number; top: number } {
+type ArcPoint = { x: number; y: number };
+
+function indPos(t: number): ArcPoint {
   return {
     x: 50 + t * IND_X_SPREAD,
-    top: IND_TOP_BASE + IND_TOP_DEPTH * Math.min(t * t, 1.3),
+    y: IND_TOP_BASE + IND_TOP_DEPTH * Math.min(t * t, 1.3),
   };
 }
 
 function buildIndustryArcPath(): { d: string; table: number[]; total: number } {
-  const pts: { x: number; y: number }[] = [];
+  const pts: ArcPoint[] = [];
   for (let i = 0; i <= IND_SAMPLE_N; i += 1) {
     const t = IND_T_MIN + (IND_T_SPAN * i) / IND_SAMPLE_N;
-    const p = indPos(t);
-    pts.push({ x: p.x, y: p.y });
+    pts.push(indPos(t));
   }
   const table: number[] = [0];
   let total = 0;
@@ -198,7 +199,7 @@ function IndustryTile({
     const wrap = wrapRef.current;
     if (wrap) {
       wrap.style.left = `${p.x}%`;
-      wrap.style.top = `${p.top}px`;
+      wrap.style.top = `${p.y}%`;
       wrap.style.opacity = String(fade);
       wrap.style.zIndex = String(20 + Math.round((1 - Math.abs(t)) * 10));
     }
@@ -298,14 +299,14 @@ function ArcTile({
     revealed && stageVisible && pageVisible && !reduced && !hovered && !focused;
   const shift = useTransform(parallax, (value) => value * Math.abs(t));
 
-  const style = {
+  const style: CSSProperties & Record<string, string> = {
     "--x": `${x}%`,
     "--top": `${top}%`,
     "--w": `${width}%`,
     "--mx": `${mobileX}%`,
     "--mtop": `${mobileTop}%`,
     "--mw": `${mobileWidth}%`,
-  } as CSSProperties;
+  };
 
   const hidden =
     index < CENTRE_INDEX - 3 || index > CENTRE_INDEX + 3
