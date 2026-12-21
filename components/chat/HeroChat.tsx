@@ -7,6 +7,36 @@ import { Loader2 } from "lucide-react";
 import ChatPanel, { type ChatMessage } from "@/components/chat/ChatPanel";
 
 const MAX_CHARS = 500;
+const MAX_HISTORY = 8;
+
+type ChatErrorCode =
+  | "rate_limited"
+  | "upstream_rate_limited"
+  | "not_configured"
+  | "bad_key"
+  | "bad_request"
+  | "upstream_error";
+
+function errorMessageForCode(code: string | null): string {
+  if (code === "rate_limited" || code === "upstream_rate_limited") {
+    return "Too many questions right now, please try again in a minute or use the contact form.";
+  }
+  if (code === "not_configured") {
+    return "The assistant is being set up. Please use the contact form for now.";
+  }
+  if (code === "bad_key") {
+    return "The assistant is temporarily unavailable. Please use the contact form.";
+  }
+  return "Something went wrong. Please try again or use the contact form.";
+}
+
+function normalizeMessages(items: ChatMessage[]): { role: "user" | "assistant"; content: string }[] {
+  return items
+    .filter((m) => (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
+    .map((m) => ({ role: m.role, content: m.content.trim().slice(0, MAX_CHARS) }))
+    .filter((m) => m.content.length > 0)
+    .slice(-MAX_HISTORY);
+}
 
 const PLACEHOLDER_INTERVAL_MS = 120000;
 
@@ -64,22 +94,27 @@ export default function HeroChat() {
       abortRef.current = controller;
 
       try {
+        const payload = { messages: normalizeMessages(nextMessages) };
         const res = await fetch("/api/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ messages: nextMessages.slice(-8) }),
+          body: JSON.stringify(payload),
           signal: controller.signal,
         });
 
-        if (res.status === 429) {
-          throw new Error(
-            "Too many questions right now, please try again in a minute or use the contact form.",
-          );
+        if (!res.ok) {
+          let code: ChatErrorCode | null = null;
+          try {
+            const data = (await res.json()) as { error?: unknown };
+            if (typeof data.error === "string") code = data.error as ChatErrorCode;
+          } catch {
+            // ignore non-JSON error bodies
+          }
+          throw new Error(errorMessageForCode(code));
         }
-        if (!res.ok || !res.body) {
-          throw new Error(
-            "Something went wrong. Please try again or use the contact form.",
-          );
+
+        if (!res.body) {
+          throw new Error(errorMessageForCode(null));
         }
 
         const reader = res.body.getReader();
@@ -92,20 +127,24 @@ export default function HeroChat() {
           acc += decoder.decode(value, { stream: true });
           setMessages((prev) => {
             const copy = [...prev];
-            copy[copy.length - 1] = { role: "assistant", content: acc };
+            const last = copy[copy.length - 1];
+            if (last && last.role === "assistant") {
+              copy[copy.length - 1] = { ...last, content: acc };
+            }
             return copy;
           });
         }
 
-        if (!acc.trim()) {
-          throw new Error("I did not get a response. Please try again.");
+        acc += decoder.decode();
+        if (acc.trim().length === 0) {
+          throw new Error("Something went wrong. Please try again or use the contact form.");
         }
       } catch (err) {
         if (controller.signal.aborted) {
-          // User closed / cleared — drop the pending assistant bubble
           setMessages((prev) => {
             const copy = [...prev];
-            if (copy[copy.length - 1]?.role === "assistant" && !copy[copy.length - 1].content) {
+            const last = copy[copy.length - 1];
+            if (last?.role === "assistant" && !last.content) {
               copy.pop();
             }
             return copy;
@@ -114,11 +153,12 @@ export default function HeroChat() {
           const message =
             err instanceof Error && err.message
               ? err.message
-              : "Something went wrong. Please try again.";
+              : "Something went wrong. Please try again or use the contact form.";
           setError(message);
           setMessages((prev) => {
             const copy = [...prev];
-            if (copy[copy.length - 1]?.role === "assistant" && !copy[copy.length - 1].content) {
+            const last = copy[copy.length - 1];
+            if (last?.role === "assistant" && !last.content) {
               copy.pop();
             }
             return copy;
