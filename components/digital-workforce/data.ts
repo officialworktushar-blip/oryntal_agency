@@ -31,6 +31,8 @@ export type DeskPlan = {
   bestFor: string;
   setup: number;
   monthly: number;
+  setupUsd?: string;
+  monthlyUsd?: string;
   channels: string[];
   roles: string[];
   mockup: Mockup;
@@ -41,6 +43,8 @@ export type VoicePlan = {
   name: string;
   setup: number;
   monthly: number;
+  setupUsd?: string;
+  monthlyUsd?: string;
   minutes: number;
   inbound: string;
   outbound: string;
@@ -81,6 +85,8 @@ export const INDUSTRIES: Industry[] = [
         bestFor: "Clinics that live on Instagram & WhatsApp enquiries",
         setup: 19999,
         monthly: 7999,
+        setupUsd: "$599",
+        monthlyUsd: "$349 / mo",
         channels: ["WhatsApp", "IG Comments/DM", "FB Messenger", "Reddit Listener"],
         roles: ["Price & Location Responder", "Pre-Consultation Collector"],
         mockup: {
@@ -105,6 +111,8 @@ export const INDUSTRIES: Industry[] = [
         bestFor: "Multi-specialty clinics losing calls during peak hours",
         setup: 40000,
         monthly: 17000,
+        setupUsd: "$2,499",
+        monthlyUsd: "$999 / mo",
         channels: ["Voice Calls", "WhatsApp", "IG DM", "FB Messenger", "Google Chat"],
         roles: ["Patient Triage Specialist", "Slot Booker", "Follow-Up Coordinator"],
         mockup: {
@@ -125,6 +133,8 @@ export const INDUSTRIES: Industry[] = [
         bestFor: "Clinics with pending treatment quotes & inventory",
         setup: 28000,
         monthly: 11999,
+        setupUsd: "$1,199",
+        monthlyUsd: "$549 / mo",
         channels: ["WhatsApp", "IG DM", "Reminder Calls", "Inventory Sync"],
         roles: ["Quote-Chaser", "No-Show Preventer", "Stock Watcher"],
         mockup: {
@@ -143,6 +153,8 @@ export const INDUSTRIES: Industry[] = [
       name: "ClinicRing VoiceDesk",
       setup: 30000,
       monthly: 12999,
+      setupUsd: "$1,499",
+      monthlyUsd: "$649 / mo",
       minutes: 1200,
       inbound:
         "2-ring call pickup, symptom capture & slot booking — even when your front desk is busy",
@@ -175,6 +187,8 @@ export const INDUSTRIES: Industry[] = [
         bestFor: "Brokers & builders fielding portal & social enquiries",
         setup: 19999,
         monthly: 7999,
+        setupUsd: "$699",
+        monthlyUsd: "$399 / mo",
         channels: ["WhatsApp", "IG DM", "FB Messenger"],
         roles: ["Budget Property Matcher", "Callback Scheduler"],
         mockup: {
@@ -199,6 +213,8 @@ export const INDUSTRIES: Industry[] = [
         bestFor: "Developers & brokers who live on site visits",
         setup: 40000,
         monthly: 17000,
+        setupUsd: "$2,799",
+        monthlyUsd: "$1,199 / mo",
         channels: ["Voice Calls", "WhatsApp", "IG DM", "FB", "99acres/Meta Sync"],
         roles: ["Speed Caller", "Budget Qualifier", "Site-Visit Coordinator"],
         mockup: {
@@ -219,6 +235,8 @@ export const INDUSTRIES: Industry[] = [
         bestFor: "Long-cycle property sales & EOI follow-ups",
         setup: 28000,
         monthly: 11999,
+        setupUsd: "$1,299",
+        monthlyUsd: "$599 / mo",
         channels: ["WhatsApp", "IG", "FB", "Reddit Housing Queries", "CRM"],
         roles: ["Brochure & RERA Sender", "Follow-Up Coordinator", "Hot-Lead Handoff"],
         mockup: {
@@ -237,6 +255,8 @@ export const INDUSTRIES: Industry[] = [
       name: "RealtyDial Speed-Caller",
       setup: 35000,
       monthly: 14999,
+      setupUsd: "$1,799",
+      monthlyUsd: "$749 / mo",
       minutes: 1500,
       inbound:
         "24/7 portal call qualification — budget, BHK & location captured every time",
@@ -269,6 +289,8 @@ export const INDUSTRIES: Industry[] = [
         bestFor: "Detailing studios growing on Instagram reels",
         setup: 19999,
         monthly: 7999,
+        setupUsd: "$499",
+        monthlyUsd: "$279 / mo",
         channels: ["IG Reel Comments/DM", "WhatsApp", "FB", "Reddit (CarsIndia)"],
         roles: ["Reel Price-Catcher", "Quote & Inspection Booker"],
         mockup: {
@@ -293,6 +315,8 @@ export const INDUSTRIES: Industry[] = [
         bestFor: "Workshops juggling calls, bays & parts inventory",
         setup: 40000,
         monthly: 17000,
+        setupUsd: "$1,999",
+        monthlyUsd: "$799 / mo",
         channels: ["Voice Calls", "WhatsApp", "IG DM", "FB", "Parts/PPF Inventory"],
         roles: ["Service Estimator", "Bay-Slot Scheduler", "Stock Tracker"],
         mockup: {
@@ -313,6 +337,8 @@ export const INDUSTRIES: Industry[] = [
         bestFor: "Garages losing customers between service visits",
         setup: 25000,
         monthly: 10999,
+        setupUsd: "$899",
+        monthlyUsd: "$449 / mo",
         channels: ["WhatsApp", "Reminder Calls", "IG DM"],
         roles: ["Job-Card Updater", "Renewal Reminder", "Review Booster"],
         mockup: {
@@ -334,6 +360,8 @@ export const INDUSTRIES: Industry[] = [
       name: "GarageVoice Call-Bay",
       setup: 25000,
       monthly: 10999,
+      setupUsd: "$1,199",
+      monthlyUsd: "$499 / mo",
       minutes: 1000,
       inbound:
         "Floor-busy call pickup & bay booking — captures car model & service need every call",
@@ -366,6 +394,8 @@ export const INDUSTRIES: Industry[] = [
         bestFor: "Education consultancies on Instagram & Facebook",
         setup: 19999,
         monthly: 7999,
+        setupUsd: "$549",
+        monthlyUsd: "$299 / mo",
         channels: ["IG Comments/DM", "FB Messenger", "WhatsApp"],
         roles: ["Brochure Matcher", "Callback Scheduler"],
         mockup: {
@@ -394,6 +424,8 @@ export const INDUSTRIES: Industry[] = [
         bestFor: "High-ticket consultancies chasing intakes & SOPs",
         setup: 40000,
         monthly: 17000,
+        setupUsd: "$2,199",
+        monthlyUsd: "$899 / mo",
         channels: ["Voice Calls", "WhatsApp", "IG DM", "FB", "Reddit Study Monitor"],
         roles: ["Profile Qualifier", "Counselor Slot Booker", "SOP & Visa Chaser"],
         mockup: {
@@ -414,6 +446,8 @@ export const INDUSTRIES: Industry[] = [
         bestFor: "Consultancies with webinar & fair lead drop-offs",
         setup: 26000,
         monthly: 11499,
+        setupUsd: "$999",
+        monthlyUsd: "$499 / mo",
         channels: ["WhatsApp", "IG", "FB", "Reminder Calls", "CRM"],
         roles: ["FAQ Desk", "Event Attendance Booster", "Drop-Off Re-Activator"],
         mockup: {
@@ -432,6 +466,8 @@ export const INDUSTRIES: Industry[] = [
       name: "AdmitCall Tele-Counselor",
       setup: 30000,
       monthly: 12999,
+      setupUsd: "$1,399",
+      monthlyUsd: "$599 / mo",
       minutes: 1200,
       inbound:
         "Peak-intake overflow handling & profiling — CGPA, IELTS & budget captured on every call",
@@ -464,6 +500,8 @@ export const INDUSTRIES: Industry[] = [
         bestFor: "Salons & studios living on Instagram DMs",
         setup: 19999,
         monthly: 7999,
+        setupUsd: "$499",
+        monthlyUsd: "$249 / mo",
         channels: ["IG DM", "FB Messenger", "WhatsApp"],
         roles: ["Package Guide", "Slot Booker & Rescheduler"],
         mockup: {
@@ -488,6 +526,8 @@ export const INDUSTRIES: Industry[] = [
         bestFor: "Premium salons & boutique fitness studios",
         setup: 40000,
         monthly: 17000,
+        setupUsd: "$1,799",
+        monthlyUsd: "$749 / mo",
         channels: ["Voice Calls", "WhatsApp", "IG DM", "FB", "Retail/Backbar Stock"],
         roles: ["Stylist Booker", "Cancellation Refill", "Stock Watcher"],
         mockup: {
@@ -508,6 +548,8 @@ export const INDUSTRIES: Industry[] = [
         bestFor: "Studios with memberships & retail backbar",
         setup: 25000,
         monthly: 10499,
+        setupUsd: "$799",
+        monthlyUsd: "$399 / mo",
         channels: ["WhatsApp", "IG DM", "Reminder Calls"],
         roles: ["Dead-Slot Filler", "Refill Reminders", "Feedback Escalation"],
         mockup: {
@@ -526,6 +568,8 @@ export const INDUSTRIES: Industry[] = [
       name: "SalonLine Voice Concierge",
       setup: 24999,
       monthly: 9999,
+      setupUsd: "$999",
+      monthlyUsd: "$449 / mo",
       minutes: 800,
       inbound:
         "Peak-hour booking call handling — service pricing & stylist slots locked every call",

@@ -5,6 +5,7 @@ import MotionProvider from "@/components/motion/MotionProvider";
 import Header from "@/components/nav/Header";
 import Footer from "@/components/nav/Footer";
 import JsonLd from "@/components/JsonLd";
+import { CurrencyProvider } from "@/components/currency/CurrencyProvider";
 import { site } from "@/lib/site";
 
 const dmSans = DM_Sans({
@@ -48,10 +49,12 @@ export default function RootLayout({
         className={`${dmSans.variable} flex min-h-dvh flex-col bg-white text-ink`}
       >
         <MotionProvider>
-          <JsonLd />
-          <Header />
-          <main className="flex-1">{children}</main>
-          <Footer />
+          <CurrencyProvider>
+            <JsonLd />
+            <Header />
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </CurrencyProvider>
         </MotionProvider>
       </body>
     </html>

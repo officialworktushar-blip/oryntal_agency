@@ -22,6 +22,8 @@ import DemoModal, { type DemoSelection } from "@/components/digital-workforce/De
 import DemoVideos from "@/components/demo/DemoVideos";
 import MuteToggle from "@/components/ui/MuteToggle";
 import Reveal from "@/components/Reveal";
+import Price from "@/components/currency/Price";
+import CurrencyNote from "@/components/currency/CurrencyNote";
 import {
   FAQS,
   INDUSTRIES,
@@ -226,17 +228,29 @@ function ChannelBadges({ channels }: { channels: string[] }) {
   );
 }
 
-function PricingBlock({ setup, monthly }: { setup: number; monthly: number }) {
+function PricingBlock({
+  setup,
+  monthly,
+  setupUsd,
+  monthlyUsd,
+}: {
+  setup: number;
+  monthly: number;
+  setupUsd?: string;
+  monthlyUsd?: string;
+}) {
   return (
     <div className="mt-4">
-      <div className="flex items-end gap-1.5">
-        <span className="text-3xl font-extrabold tabular-nums tracking-tight text-ink">
-          {formatINR(monthly)}
-        </span>
+      <div className="flex items-end gap-1.5 min-w-0">
+        <Price
+          inr={formatINR(monthly)}
+          usd={monthlyUsd}
+          className="text-3xl font-extrabold tabular-nums tracking-tight text-ink"
+        />
         <span className="pb-1 text-xs font-medium text-muted">/mo</span>
       </div>
       <p className="mt-1 text-xs text-muted">
-        + {formatINR(setup)} one-time setup &amp; system training
+        + <Price inr={formatINR(setup)} usd={setupUsd} /> one-time setup &amp; system training
       </p>
       <span
         className="mt-2.5 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold"
@@ -284,7 +298,12 @@ function DeskCard({
         />
       </div>
 
-      <PricingBlock setup={plan.setup} monthly={plan.monthly} />
+      <PricingBlock
+        setup={plan.setup}
+        monthly={plan.monthly}
+        setupUsd={plan.setupUsd}
+        monthlyUsd={plan.monthlyUsd}
+      />
 
       <a
         href="#demo-videos"
@@ -350,14 +369,16 @@ function VoiceCard({
 
       <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[1fr_1.2fr]">
         <div>
-          <div className="flex items-end gap-1.5">
-            <span className="text-4xl font-extrabold tabular-nums tracking-tight text-ink">
-              {formatINR(v.monthly)}
-            </span>
+          <div className="flex items-end gap-1.5 min-w-0">
+            <Price
+              inr={formatINR(v.monthly)}
+              usd={v.monthlyUsd}
+              className="text-4xl font-extrabold tabular-nums tracking-tight text-ink"
+            />
             <span className="pb-1.5 text-sm font-medium text-muted">/mo</span>
           </div>
           <p className="mt-1.5 text-sm text-muted">
-            + {formatINR(v.setup)} one-time setup &amp; system training
+            + <Price inr={formatINR(v.setup)} usd={v.setupUsd} /> one-time setup &amp; system training
           </p>
 
           <a href="#demo-videos" className="btn-primary mt-6 w-full">
@@ -603,6 +624,10 @@ function IndustryShowcase({
           </Reveal>
         )}
 
+        <div className="mx-auto mt-8 max-w-3xl">
+          <CurrencyNote className="text-center text-[13px] leading-relaxed text-muted" />
+        </div>
+
         {mode === "voice" && (
           <div className="mt-10">
             <Reveal>
@@ -629,11 +654,11 @@ function IndustryShowcase({
                       <p className="text-xs font-semibold text-muted">{ind.short}</p>
                       <p className="mt-1 text-sm font-bold leading-snug text-ink">{v.name}</p>
                       <p className="mt-2 text-lg font-extrabold tabular-nums text-ink">
-                        {formatINR(v.monthly)}
+                        <Price inr={formatINR(v.monthly)} usd={v.monthlyUsd} />
                         <span className="text-xs font-medium text-muted">/mo</span>
                       </p>
                       <p className="mt-0.5 text-[11px] text-muted">
-                        + {formatINR(v.setup)} setup · {v.minutes.toLocaleString("en-IN")} mins
+                        + <Price inr={formatINR(v.setup)} usd={v.setupUsd} /> setup · {v.minutes.toLocaleString("en-IN")} mins
                       </p>
                     </button>
                   </Reveal>
