@@ -359,13 +359,6 @@ function VoiceCard({
           <p className="mt-1.5 text-sm text-muted">
             + {formatINR(v.setup)} one-time setup &amp; system training
           </p>
-          <span
-            className="mt-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold"
-            style={{ background: "rgba(0,176,144,0.12)", color: "#007a63" }}
-          >
-            <Phone className="size-3.5" style={{ color: GREEN }} />
-            Includes up to {v.minutes.toLocaleString("en-IN")} calling mins/mo
-          </span>
 
           <a href="#demo-videos" className="btn-primary mt-6 w-full">
             See the Demo
