@@ -146,7 +146,7 @@ export default function ContactHero() {
                       alt="A smiling person using a phone to chat with the ORYNTAL team"
                       fill
                       sizes="(min-width:1024px) 560px, 90vw"
-                      className="scale-[1.14] object-cover object-[60%_20%]"
+                      className="scale-[1.31] object-cover object-[60%_20%]"
                       priority
                     />
                   ) : (
