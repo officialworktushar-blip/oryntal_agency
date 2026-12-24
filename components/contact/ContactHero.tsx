@@ -139,14 +139,14 @@ export default function ContactHero() {
                     : { duration: 0.7, ease: "easeOut" }
                 }
               >
-                <div className="relative h-full w-full overflow-hidden rounded-[28px]">
+                <div className="relative h-full w-full scale-[1.3] overflow-hidden rounded-[28px]">
                   {HERO_HAS_IMAGE ? (
                     <Image
                       src={HERO_IMAGE_SRC}
                       alt="A smiling person using a phone to chat with the ORYNTAL team"
                       fill
                       sizes="(min-width:1024px) 560px, 90vw"
-                      className="scale-[1.31] object-cover object-[60%_20%]"
+                      className="object-cover object-[60%_20%]"
                       priority
                     />
                   ) : (
@@ -194,7 +194,7 @@ export default function ContactHero() {
                     : { duration: 0.5, delay: 0.15, ease: "easeOut" }
                 }
               >
-                <div className="flex h-16 origin-left scale-[1.15] items-center gap-3 rounded-full bg-white pl-5 pr-2 shadow-[0_10px_28px_rgba(60,40,160,0.18)]">
+                <div className="flex h-16 items-center gap-3 rounded-full bg-white pl-5 pr-2 shadow-[0_10px_28px_rgba(60,40,160,0.18)]">
                   <Sparkles
                     className="h-[22px] w-[22px]"
                     style={{ color: "#1D1E20" }}
@@ -255,7 +255,7 @@ export default function ContactHero() {
                           }
                     }
                   >
-                    <div className="flex origin-left scale-[1.15] items-center gap-3 rounded-2xl bg-white px-[18px] py-[14px] shadow-[0_10px_28px_rgba(60,40,160,0.16)]">
+                    <div className="flex items-center gap-3 rounded-2xl bg-white px-[18px] py-[14px] shadow-[0_10px_28px_rgba(60,40,160,0.16)]">
                       <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#7B68FF]">
                         <span className="flex h-[22px] w-[22px] items-center justify-center rounded-full bg-white">
                           <Image
@@ -304,7 +304,7 @@ export default function ContactHero() {
                           }
                     }
                   >
-                    <div className="flex origin-left scale-[1.15] items-start gap-3 rounded-2xl bg-white px-5 py-4 shadow-[0_10px_28px_rgba(60,40,160,0.16)]">
+                    <div className="flex items-start gap-3 rounded-2xl bg-white px-5 py-4 shadow-[0_10px_28px_rgba(60,40,160,0.16)]">
                       <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EEE9FF]">
                         <User
                           className="h-4 w-4"
