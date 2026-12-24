@@ -25,9 +25,9 @@ export default function WebsiteDemoCard({
       aria-label={`Open ${site.name} website in a new tab`}
       data-site={site.id}
       style={heightStyle}
-      className="dw-card group relative block overflow-hidden rounded-[22px] bg-[#E9E6F2] focus-visible:-translate-y-[6px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#673DE6]/60"
+      className="dw-card dw-site-card group relative block overflow-hidden rounded-[22px] bg-[#E9E6F2] focus-visible:-translate-y-[6px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#673DE6]/60"
     >
-      <div className="dw-rise relative h-full w-full">
+      <div className="dw-rise absolute inset-0">
         {failed ? (
           <div
             aria-hidden
@@ -61,7 +61,7 @@ export default function WebsiteDemoCard({
             alt={`${site.name} homepage preview`}
             fill
             sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw"
-            className="object-contain object-center transition-transform duration-500 group-hover:scale-[1.03] group-focus-visible:scale-[1.03]"
+            className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.03] group-focus-visible:scale-[1.03]"
             {...(priority ? { priority: true } : { loading: "lazy" as const })}
             quality={70}
             onError={() => setFailed(true)}

@@ -538,6 +538,7 @@ export default function CaseStudiesPage() {
           @media (min-width: 1024px) {
             .dw-card { height: var(--dw-h); }
           }
+          .dw-card.dw-site-card { height: auto; aspect-ratio: 7 / 5; }
           @media (hover: hover) {
             .dw-card:hover { transform: translateY(-6px); }
           }
