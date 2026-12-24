@@ -139,20 +139,14 @@ export default function ContactHero() {
                     : { duration: 0.7, ease: "easeOut" }
                 }
               >
-                <div
-                  className="relative h-full w-full overflow-hidden"
-                  style={{
-                    clipPath:
-                      "polygon(0% 0%, 58% 0%, 100% 40%, 100% 100%, 22% 100%, 0% 78%)",
-                  }}
-                >
+                <div className="relative h-full w-full overflow-hidden rounded-[28px]">
                   {HERO_HAS_IMAGE ? (
                     <Image
                       src={HERO_IMAGE_SRC}
                       alt="A smiling person using a phone to chat with the ORYNTAL team"
                       fill
                       sizes="(min-width:1024px) 560px, 90vw"
-                      className="object-cover object-[60%_20%]"
+                      className="scale-[1.14] object-cover object-[60%_20%]"
                       priority
                     />
                   ) : (
