@@ -73,10 +73,10 @@ export const websiteDemoSites: WebsiteDemoSite[] = [
     image: "/website-demos/antoine-lours.webp",
   },
   {
-    id: "nightfall-group",
-    name: "Nightfall Group",
-    url: "https://nightfallgroup.com/",
-    domain: "nightfallgroup.com",
-    image: "/website-demos/nightfall-group.webp",
+    id: "pure-tatvan",
+    name: "Pure Tatvan",
+    url: "https://www.puretatvan.com/",
+    domain: "www.puretatvan.com",
+    image: "/website-demos/pure-tatvan.webp",
   },
 ];
