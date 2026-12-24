@@ -3,6 +3,11 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import CaseStudyCards from "@/components/case-studies/CaseStudyCards";
 import TestimonialCarousel from "@/components/case-studies/TestimonialCarousel";
+import WebsiteDemoCard from "@/components/case-studies/WebsiteDemoCard";
+import {
+  websiteDemoSites,
+  type WebsiteDemoSite,
+} from "@/lib/content/websiteDemos";
 
 const title = "Case Studies | ORYNTAL";
 const description =
@@ -26,14 +31,10 @@ const FEATURED = {
   href: "#case-studies",
 };
 
-type DemoShot = {
-  kind: "shot";
-  label: string;
-  title: string;
-  shotName: string;
+type DemoSite = {
+  kind: "site";
+  site: WebsiteDemoSite;
   height: number;
-  alt: string;
-  image?: string;
 };
 
 type DemoNote = {
@@ -58,23 +59,35 @@ type DemoVideo = {
   height: number;
 };
 
-type DemoWallItem = DemoShot | DemoNote | DemoVisual | DemoVideo;
+type DemoWallItem = DemoSite | DemoNote | DemoVisual | DemoVideo;
+
+const prioritySiteIds = new Set(
+  websiteDemoSites.slice(0, 2).map((site) => site.id),
+);
+
+const siteCard = (index: number): DemoSite => ({
+  kind: "site",
+  site: websiteDemoSites[index],
+  height: index % 2 === 0 ? 340 : 380,
+});
 
 const demoWall: DemoWallItem[] = [
-  { kind: "shot", label: "Online store", title: "Jewellery store", shotName: "jewellery-store", height: 360, alt: "Jewellery store website design", image: "/website-sampleworks/product-page.webp" },
+  siteCard(0),
   { kind: "note", title: "Built around your business", text: "Every site starts from your services, products and requirements, not a generic template.", height: 300 },
-  { kind: "shot", label: "Online store", title: "Resin art studio", shotName: "resin-art-studio", height: 360, alt: "Resin art studio website design", image: "/website-sampleworks/UI.webp" },
+  siteCard(1),
   { kind: "visual", title: "E-commerce", subtitle: "Online stores built around your products", height: 500 },
   { kind: "visual", title: "Service businesses", subtitle: "Websites that turn visitors into enquiries", height: 460 },
-  { kind: "shot", label: "Bookings and replies", title: "Clinic", shotName: "clinic", height: 340, alt: "Clinic website design", image: "/website-sampleworks/customer Panel.webp" },
+  siteCard(2),
   { kind: "note", title: "Ready for what comes next", text: "Lead capture, WhatsApp and integrations can be connected from day one, so your site grows with you.", height: 300 },
-  { kind: "shot", label: "Bookings and reviews", title: "Salon", shotName: "salon", height: 340, alt: "Salon website design", image: "/website-sampleworks/mobile-app-screen.webp" },
-  { kind: "shot", label: "Online store", title: "Candle shop", shotName: "candle-shop", height: 340, alt: "Candle shop website design", image: "/website-sampleworks/business_website.webp" },
-  { kind: "shot", label: "Listings and enquiries", title: "Real estate broker", shotName: "real-estate-broker", height: 360, alt: "Real estate broker website design", image: "/website-sampleworks/webapp.webp" },
-  { kind: "shot", label: "Menu and orders", title: "Cafe and restaurant", shotName: "cafe-and-restaurant", height: 360, alt: "Cafe and restaurant website design", image: "/website-sampleworks/admin panel.webp" },
-  { kind: "shot", label: "Portfolio", title: "Personal portfolio", shotName: "personal-portfolio", height: 340, alt: "Personal portfolio website design", image: "/website-sampleworks/SaaS Product.webp" },
+  siteCard(3),
+  siteCard(4),
+  siteCard(5),
+  siteCard(6),
+  siteCard(7),
   { kind: "video", label: "WhatsApp automation", title: "WhatsApp automation in action", src: "/demoVid/WA_Auto.mp4", height: 360 },
   { kind: "video", label: "Multi-agent system", title: "Multi-agent system in action", src: "/demoVid/RS_MultiAgent.mp4", height: 360 },
+  siteCard(8),
+  siteCard(9),
 ];
 
 const demoColumns: DemoWallItem[][] = [[], [], [], []];
@@ -160,8 +173,18 @@ function ArrowDownIcon({ className }: { className?: string }) {
   );
 }
 
-function DemoCard({ item, index }: { item: DemoWallItem; index: number }) {
+function DemoCard({ item }: { item: DemoWallItem }) {
   const heightStyle = { "--dw-h": `${item.height}px` } as CSSProperties;
+
+  if (item.kind === "site") {
+    return (
+      <WebsiteDemoCard
+        site={item.site}
+        height={item.height}
+        priority={prioritySiteIds.has(item.site.id)}
+      />
+    );
+  }
 
   if (item.kind === "video") {
     return (
@@ -294,68 +317,6 @@ function DemoCard({ item, index }: { item: DemoWallItem; index: number }) {
       </article>
     );
   }
-
-  const gradient =
-    index % 2 === 0
-      ? "linear-gradient(160deg, #2B2F36 0%, #14171C 100%)"
-      : "linear-gradient(160deg, #3C6E8F 0%, #1E3A52 100%)";
-
-  return (
-    <article
-      className="dw-card group relative overflow-hidden rounded-[22px]"
-      style={heightStyle}
-      data-shot={item.shotName}
-    >
-      <div
-        role="img"
-        aria-label={item.image ? item.alt : `${item.label} website demo`}
-        className="dw-rise relative h-full w-full"
-      >
-        {item.image ? (
-          <Image
-            src={item.image}
-            alt=""
-            fill
-            sizes="(min-width:1024px) 300px, (min-width:640px) 45vw, 90vw"
-            className="dw-shot-media object-cover object-top"
-          />
-        ) : (
-          <>
-            <div
-              aria-hidden
-              className="absolute inset-0"
-              style={{ background: gradient }}
-            />
-            <div
-              aria-hidden
-              className="dw-shot-media absolute inset-0 flex flex-col items-center justify-center p-6"
-            >
-              <div className="w-full max-w-[220px] rounded-lg border border-white/10 bg-white/[0.03] p-3">
-                <div className="flex items-center gap-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
-                  <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
-                  <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
-                </div>
-                <div className="mt-3 h-2 w-3/4 rounded-full bg-white/35" />
-                <div className="mt-2 h-1.5 w-full rounded-full bg-white/20" />
-                <div className="mt-1.5 h-1.5 w-2/3 rounded-full bg-white/20" />
-                <div className="mt-3 h-16 rounded-md border border-white/15 bg-white/[0.06]" />
-              </div>
-            </div>
-            <div
-              aria-hidden
-              className="absolute bottom-4 left-4 rounded-full bg-black/35 px-3 py-1 text-[11px] text-white/85 backdrop-blur"
-            >
-              Add: {item.title} website screenshot (1400x1000)
-            </div>
-          </>
-        )}
-        <span className="absolute left-4 top-4 rounded-lg bg-[#2E3A46]/85 px-3.5 py-1.5 text-[14px] font-semibold text-white backdrop-blur">
-          {item.label}
-        </span>
-      </div>
-    </article>
-  );
 }
 
 function FeedbackStack() {
@@ -577,12 +538,8 @@ export default function CaseStudiesPage() {
           @media (min-width: 1024px) {
             .dw-card { height: var(--dw-h); }
           }
-          .dw-shot-media {
-            transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
-          }
           @media (hover: hover) {
             .dw-card:hover { transform: translateY(-6px); }
-            .dw-card:hover .dw-shot-media { transform: scale(1.04); }
           }
           @keyframes dw-rise {
             from { opacity: 0.6; transform: translateY(24px); }
@@ -630,7 +587,6 @@ export default function CaseStudiesPage() {
                   <DemoCard
                     key={`${columnIndex}-${itemIndex}`}
                     item={item}
-                    index={columnIndex + itemIndex * 4}
                   />
                 ))}
               </div>
