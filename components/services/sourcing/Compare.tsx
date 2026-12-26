@@ -37,7 +37,7 @@ export default function SourcingCompare() {
     >
       {/* Top fade from hero */}
       <div
-        className="absolute inset-x-0 top-0 h-[200px] flex pointer-events-none z-0"
+        className="absolute inset-x-0 top-0 h-14 md:h-16 flex pointer-events-none z-0"
         aria-hidden="true"
       >
         <div
@@ -70,7 +70,7 @@ export default function SourcingCompare() {
         />
       </div>
 
-      <div className="relative z-10 max-w-6xl px-4 sm:px-6 lg:px-8 pt-[150px] md:pt-[170px] pb-[80px] md:pb-[110px]">
+      <div className="relative z-10 max-w-6xl px-4 sm:px-6 lg:px-8 pt-14 md:pt-16 pb-[80px] md:pb-[110px]">
         {/* Heading */}
         <div className="text-center">
           <h2
