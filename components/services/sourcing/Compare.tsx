@@ -70,7 +70,7 @@ export default function SourcingCompare() {
         />
       </div>
 
-      <div className="relative z-10 max-w-6xl px-4 sm:px-6 lg:px-8 pt-14 md:pt-16 pb-[80px] md:pb-[110px]">
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 pt-14 md:pt-16 pb-[80px] md:pb-[110px]">
         {/* Heading */}
         <div className="text-center">
           <h2
