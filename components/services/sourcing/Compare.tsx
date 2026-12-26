@@ -140,7 +140,7 @@ export default function SourcingCompare() {
           />
 
           {/* Button in the overhang (desktop) */}
-          <div className="hidden md:flex absolute left-0 w-[60%] bottom-0 h-[76px] items-center justify-center z-10">
+          <div className="hidden md:flex absolute inset-x-0 bottom-[-76px] h-[76px] items-center justify-center z-10">
             <Link
               href={sourcingCompare.cta.href}
               className="bg-white text-[#1D1E20] rounded-xl px-8 py-3 font-medium hover:-translate-y-0.5 hover:shadow-lg transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 inline-flex items-center gap-3"
@@ -199,7 +199,7 @@ export default function SourcingCompare() {
         </div>
 
         {/* Trust line */}
-        <div className="mt-10 md:mt-24 flex items-center justify-center gap-2 text-sm text-white/75">
+        <div className="mt-10 md:mt-28 flex items-center justify-center gap-2 text-sm text-white/75">
           <ShieldCheck className="h-4 w-4" aria-hidden="true" />
           <span>{sourcingCompare.trust}</span>
         </div>

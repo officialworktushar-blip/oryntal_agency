@@ -60,7 +60,7 @@ export default function WidgetCanvas({ children, className }: WidgetCanvasProps)
 
       setScale(next);
       // When the scale is clamped, crop the canvas equally on both sides.
-      setOffset(next >= raw ? 0 : (width - CANVAS_WIDTH * next) / 2);
+      setOffset((width - CANVAS_WIDTH * next) / 2);
       setReady(true);
     };
 

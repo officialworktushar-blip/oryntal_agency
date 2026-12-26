@@ -73,7 +73,7 @@ export default function StatusWide({ className, compact }: StatusWideProps) {
         aria-hidden="true"
       >
         <div className="px-5 pt-5">{chart}</div>
-        <div className="flex flex-col gap-2 px-5 pb-5 pt-3">
+        <div className="flex flex-col gap-2 px-5 pb-5 pr-16 pt-3">
           {heading}
           {chip}
           {caption}

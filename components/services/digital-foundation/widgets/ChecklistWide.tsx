@@ -35,7 +35,7 @@ export default function ChecklistWide({ className, compact }: ChecklistWideProps
   const rows = ROWS.map((row, index) => (
     <div
       key={row}
-      className={`flex h-9 items-center gap-[10px] rounded-[10px] bg-[var(--dfd-lilac-soft)] px-[10px] ${
+      className={`absolute flex h-9 items-center gap-[10px] rounded-[10px] bg-[var(--dfd-lilac-soft)] px-[10px] ${
         compact ? "left-5 right-5" : "left-[25px] w-[328px]"
       }`}
       style={{ top: compact ? 22 + index * 44 : 26 + index * 44 }}

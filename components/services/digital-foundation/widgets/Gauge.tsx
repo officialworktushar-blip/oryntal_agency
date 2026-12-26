@@ -46,10 +46,10 @@ export default function Gauge({
       >
         <text
           x={63}
-          y={26}
+          y={30}
           textAnchor="middle"
           dominantBaseline="central"
-          fontSize={16}
+          fontSize={12}
           fontWeight={500}
           fill="var(--dfd-ink-soft)"
         >
